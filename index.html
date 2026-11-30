@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuickPay Demo UI</title>
+  <title>PayApp</title>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     * {
@@ -14,88 +14,152 @@
     }
 
     body {
-      background: #e5e7eb;
+      background: #e9ecf2;
       display: flex;
       justify-content: center;
-      padding: 12px;
-      color: #111827;
+      padding: 10px;
+      color: #18181b;
     }
 
-    .phone-frame {
+    .app-shell {
       width: 100%;
       max-width: 410px;
-      background: #f5f6fa;
-      border-radius: 24px;
+      min-height: 760px;
+      background: #f4f5f9;
+      border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+      position: relative;
     }
 
-    .top-bar {
-      background: linear-gradient(135deg, #5f259f, #381166);
-      color: #fff;
-      padding: 18px 16px 22px;
-    }
-
-    .top-row {
+    /* Top Header like PhonePe style */
+    .top-header {
+      background: #5f259f;
+      color: #ffffff;
+      padding: 14px 16px 18px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      justify-content: space-between;
     }
 
-    .app-name {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .top-actions {
+    .user-left {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
+    .avatar-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #5f259f;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loc-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .loc-sub {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
-    .info-box {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 10px 12px;
-      border-radius: 12px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
+    .qr-icon-btn:active {
+      transform: scale(0.95);
     }
 
+    .sound-icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Banner */
+    .promo-banner {
+      margin: 12px;
+      background: linear-gradient(120deg, #6d28d9, #4c1d95);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .promo-banner h3 {
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .promo-banner p {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .upi-chip {
+      background: #ffffff;
+      color: #5f259f;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    /* Section Card */
     .card {
-      background: #fff;
+      background: #ffffff;
       margin: 12px;
       padding: 14px;
       border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .card-title {
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 12px;
+      color: #18181b;
     }
 
-    .grid {
+    .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
-    .tile {
+    .tile-btn {
       background: transparent;
       border: none;
       cursor: pointer;
@@ -107,134 +171,272 @@
       border-radius: 12px;
     }
 
-    .tile:active {
-      transform: scale(0.97);
-    }
-
-    .tile:hover {
-      background: #f3e8ff;
+    .tile-btn:hover {
+      background: #f5f3ff;
     }
 
     .tile-icon {
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: #ede9fe;
-      color: #5f259f;
+      background: #5f259f;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
     }
 
-    .tile-text {
+    .tile-label {
       font-size: 11px;
-      color: #374151;
+      font-weight: 600;
+      color: #27272a;
       text-align: center;
       line-height: 1.25;
     }
 
-    .field {
+    /* Payment Form */
+    .scanned-badge {
+      display: none;
+      background: #f3e8ff;
+      border: 1px solid #d8b4fe;
+      color: #4c1d95;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .input-group {
       margin-bottom: 10px;
     }
 
-    .field label {
+    .input-group label {
       display: block;
       font-size: 12px;
       font-weight: 600;
+      color: #3f3f46;
       margin-bottom: 4px;
-      color: #4b5563;
     }
 
-    .field input {
+    .input-group input {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
+      padding: 11px 12px;
+      border: 1px solid #d4d4d8;
       border-radius: 10px;
       font-size: 14px;
+      outline: none;
     }
 
-    .submit-btn {
+    .input-group input:focus {
+      border-color: #5f259f;
+    }
+
+    .primary-btn {
       width: 100%;
       padding: 12px;
-      background: #5f259f;
-      color: #fff;
       border: none;
       border-radius: 12px;
+      background: #5f259f;
+      color: #ffffff;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .submit-btn:hover {
-      background: #491a7d;
+    .primary-btn:hover {
+      background: #4b1b80;
     }
 
-    /* Demo QR Pattern Box */
-    .qr-box {
+    /* History */
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f4f4f5;
+      font-size: 13px;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-time {
+      font-size: 11px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    .tx-status {
+      font-size: 11px;
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    /* Full Screen Overlay Views (Scanner, SBI Balance, Payment Success) */
+    .overlay-screen {
       display: none;
-      text-align: center;
-      padding: 14px;
-      border: 1px dashed #9ca3af;
-      border-radius: 14px;
-      background: #faf5ff;
-      margin-top: 10px;
+      position: fixed;
+      inset: 0;
+      background: #f4f5f9;
+      z-index: 60;
+      overflow-y: auto;
     }
 
-    .qr-pattern {
-      width: 132px;
-      height: 132px;
-      margin: 8px auto;
-      border: 6px solid #111827;
-      border-radius: 10px;
-      background-image:
-        linear-gradient(90deg, #111827 25%, transparent 25%),
-        linear-gradient(#111827 25%, transparent 25%),
-        linear-gradient(90deg, transparent 75%, #111827 75%),
-        linear-gradient(transparent 75%, #111827 75%);
-      background-size: 24px 24px;
-      background-color: #ffffff;
+    .overlay-top {
+      background: #5f259f;
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    /* Camera Scanner Box */
-    .scanner-box {
-      display: none;
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      background: #1f1235;
-      text-align: center;
-    }
-
-    .scanner-video {
-      width: 100%;
-      max-height: 220px;
-      border-radius: 10px;
-      background: #000;
-      object-fit: cover;
-    }
-
-    .scanner-status {
-      color: #e9d5ff;
-      font-size: 12px;
-      margin-top: 8px;
-    }
-
-    .stop-scan-btn {
-      margin-top: 8px;
-      background: #ef4444;
-      color: #fff;
+    .back-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
       border: none;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    .scanner-wrap {
+      padding: 16px;
+      text-align: center;
+    }
+
+    .cam-box {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      background: #09090b;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cam-box video {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cam-hint {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #3f3f46;
+      font-weight: 600;
+    }
+
+    .manual-qr-box {
+      max-width: 360px;
+      margin: 14px auto 0;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    /* SBI Balance Card */
+    .sbi-card {
+      max-width: 380px;
+      margin: 18px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .sbi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e4e4e7;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sbi-badge {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .balance-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: #18181b;
+      margin: 8px 0 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #52525b;
+      padding: 6px 0;
+    }
+
+    /* Success Screen */
+    .success-wrap {
+      max-width: 380px;
+      margin: 22px auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .check-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .success-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #15803d;
+      margin-bottom: 6px;
+    }
+
+    .success-amt {
+      font-size: 28px;
+      font-weight: 800;
+      color: #18181b;
+      margin: 8px 0 14px;
+    }
+
+    .receipt-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
     /* PIN Modal */
-    .modal-backdrop {
+    .pin-backdrop {
       display: none;
       position: fixed;
       inset: 0;
@@ -242,223 +444,297 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 70;
     }
 
-    .modal-card {
+    .pin-box {
       width: 100%;
       max-width: 340px;
-      background: #fff;
+      background: #ffffff;
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
     }
 
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #3b126b;
-    }
-
-    .modal-sub {
-      font-size: 13px;
-      color: #4b5563;
-      margin-bottom: 12px;
-    }
-
-    .pin-input {
+    .pin-field {
       width: 100%;
       padding: 12px;
-      font-size: 20px;
-      letter-spacing: 10px;
+      font-size: 22px;
+      letter-spacing: 12px;
       text-align: center;
       border: 1.5px solid #5f259f;
       border-radius: 12px;
-      margin-bottom: 12px;
+      margin: 12px 0;
     }
 
-    .modal-btns {
+    .pin-actions {
       display: flex;
       gap: 8px;
     }
 
-    .btn-cancel {
+    .pin-cancel {
       flex: 1;
       padding: 10px;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-confirm {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      background: #5f259f;
-      color: #fff;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .tx-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
-    }
-
-    .tx-row:last-child {
-      border-bottom: none;
-    }
-
-    .tx-ok {
-      color: #15803d;
-      font-size: 12px;
-      font-weight: 600;
+    .pin-ok {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #5f259f;
+      color: #ffffff;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
-    <div class="top-bar">
-      <div class="top-row">
-        <div class="app-name">QuickPay Demo</div>
-        <div class="top-actions">
-          <button class="pill-btn" onclick="startQRScanner()">Scan QR</button>
-          <button class="pill-btn" onclick="toggleQR()">QR Code</button>
-          <button class="pill-btn" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
+  <div class="app-shell">
+    <!-- Top Header with QR Scan Button on Right like PhonePe -->
+    <div class="top-header">
+      <div class="user-left">
+        <div class="avatar-box">SBI</div>
+        <div>
+          <div class="loc-title">UPI Wallet</div>
+          <div class="loc-sub">State Bank of India ••4821</div>
         </div>
       </div>
-      <div class="info-box">
-        <span>ID: <strong>demo@pay</strong></span>
-        <span id="balText">Balance: ₹20,000</span>
-      </div>
-
-      <div class="qr-box" id="qrBox">
-        <div style="font-size: 12px; font-weight: 700; color: #3b126b;">Demo Receive QR</div>
-        <div class="qr-pattern"></div>
-        <div style="font-size: 11px; color: #4b5563;">Scan for Demo Payment (demo@pay)</div>
-      </div>
-
-      <div class="scanner-box" id="scannerBox">
-        <video id="qrVideo" class="scanner-video" playsinline muted></video>
-        <canvas id="qrCanvas" style="display: none;"></canvas>
-        <div class="scanner-status" id="scannerStatus">QR कोड को कैमरे के सामने रखें...</div>
-        <button type="button" class="stop-scan-btn" onclick="stopQRScanner()">Stop Scan</button>
+      <div class="header-right">
+        <button class="qr-icon-btn" title="Scan QR" onclick="openScanner()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+            <rect x="7" y="7" width="3" height="3" />
+            <rect x="14" y="7" width="3" height="3" />
+            <rect x="7" y="14" width="3" height="3" />
+            <line x1="14" y1="14" x2="17" y2="17" />
+          </svg>
+        </button>
+        <button class="sound-icon-btn" id="soundToggle" onclick="toggleSound()">Sound ON</button>
       </div>
     </div>
 
+    <div class="promo-banner">
+      <div>
+        <h3>Instant UPI Transfer</h3>
+        <p>State Bank of India Linked</p>
+      </div>
+      <div class="upi-chip">UPI</div>
+    </div>
+
+    <!-- Transfer Money -->
     <div class="card">
       <div class="card-title">Transfer Money</div>
-      <div class="grid">
-        <button class="tile" onclick="setAction('Mobile Number')">
+      <div class="grid-4">
+        <button class="tile-btn" onclick="openScanner()">
+          <div class="tile-icon">QR</div>
+          <span class="tile-label">Scan & Pay</span>
+        </button>
+        <button class="tile-btn" onclick="focusTarget('Mobile Number')">
           <div class="tile-icon">📱</div>
-          <span class="tile-text">To Mobile</span>
+          <span class="tile-label">To Mobile</span>
         </button>
-        <button class="tile" onclick="setAction('UPI ID')">
+        <button class="tile-btn" onclick="focusTarget('UPI ID')">
           <div class="tile-icon">@</div>
-          <span class="tile-text">To UPI ID</span>
+          <span class="tile-label">To UPI ID</span>
         </button>
-        <button class="tile" onclick="setAction('Bank Transfer')">
-          <div class="tile-icon">🏦</div>
-          <span class="tile-text">To Bank</span>
-        </button>
-        <button class="tile" onclick="toggleBalance()">
+        <button class="tile-btn" onclick="openSbiBalance()">
           <div class="tile-icon">₹</div>
-          <span class="tile-text">Balance</span>
+          <span class="tile-label">Check Balance</span>
         </button>
       </div>
     </div>
 
+    <!-- Recharge & Bills -->
     <div class="card">
       <div class="card-title">Recharge & Bills</div>
-      <div class="grid">
-        <button class="tile" onclick="setAction('Mobile Recharge')">
+      <div class="grid-4">
+        <button class="tile-btn" onclick="focusTarget('Mobile Recharge')">
           <div class="tile-icon">📶</div>
-          <span class="tile-text">Mobile</span>
+          <span class="tile-label">Mobile</span>
         </button>
-        <button class="tile" onclick="setAction('Electricity')">
+        <button class="tile-btn" onclick="focusTarget('Electricity Bill')">
           <div class="tile-icon">💡</div>
-          <span class="tile-text">Electricity</span>
+          <span class="tile-label">Electricity</span>
         </button>
-        <button class="tile" onclick="setAction('DTH')">
+        <button class="tile-btn" onclick="focusTarget('DTH Recharge')">
           <div class="tile-icon">📺</div>
-          <span class="tile-text">DTH</span>
+          <span class="tile-label">DTH</span>
         </button>
-        <button class="tile" onclick="setAction('FASTag')">
+        <button class="tile-btn" onclick="focusTarget('FASTag')">
           <div class="tile-icon">🚗</div>
-          <span class="tile-text">FASTag</span>
+          <span class="tile-label">FASTag</span>
         </button>
       </div>
     </div>
 
+    <!-- Send Money Form -->
     <div class="card">
-      <div class="card-title" id="formHeading">Pay via Mobile Number</div>
-      <form id="demoForm">
-        <div class="field">
-          <label for="targetInput">Mobile Number / UPI / Account</label>
-          <input type="text" id="targetInput" placeholder="उदा. 9876543210" required />
+      <div class="card-title" id="paySectionTitle">Send Money</div>
+
+      <div class="scanned-badge" id="scannedInfoBox">
+        <div><strong>Name:</strong> <span id="scannedNameText">-</span></div>
+        <div><strong>UPI ID:</strong> <span id="scannedUpiText">-</span></div>
+      </div>
+
+      <form id="sendMoneyForm">
+        <div class="input-group">
+          <label for="payeeNameInput">Payee Name</label>
+          <input type="text" id="payeeNameInput" placeholder="प्राप्तकर्ता का नाम" required />
         </div>
-        <div class="field">
-          <label for="amtInput">Amount (₹)</label>
-          <input type="number" id="amtInput" placeholder="राशि डालें" min="1" required />
+        <div class="input-group">
+          <label for="upiInput">UPI ID / Mobile Number</label>
+          <input type="text" id="upiInput" placeholder="उदा. merchant@ybl या 9876543210" required />
         </div>
-        <button type="submit" class="submit-btn">Pay Now</button>
+        <div class="input-group">
+          <label for="amountInput">Amount (₹)</label>
+          <input type="number" id="amountInput" placeholder="राशि डालें" min="1" required />
+        </div>
+        <button type="submit" class="primary-btn">Proceed to Pay</button>
       </form>
     </div>
 
+    <!-- Transactions -->
     <div class="card">
-      <div class="card-title">Recent History</div>
-      <div id="txList">
-        <div class="tx-row">
+      <div class="card-title">Transactions</div>
+      <div id="txHistory">
+        <div class="tx-item">
           <div>
-            <div><strong>Sample Bill</strong></div>
-            <div class="tx-ok">Success (Demo)</div>
+            <div><strong>State Bank of India</strong></div>
+            <div class="tx-time">Account Balance Ready</div>
           </div>
-          <strong>₹499</strong>
+          <div class="tx-status">Active</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 4-Digit Demo PIN Modal -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal-card">
-      <div class="modal-title">Enter 4-Digit Demo PIN</div>
-      <div class="modal-sub" id="pinSummary">Confirm Demo Payment</div>
-      <input
-        type="password"
-        class="pin-input"
-        id="pinInput"
-        maxlength="4"
-        inputmode="numeric"
-        placeholder="••••"
-      />
-      <div class="modal-btns">
-        <button class="btn-cancel" onclick="closePinModal()">Cancel</button>
-        <button class="btn-confirm" onclick="confirmPinPayment()">Confirm</button>
+  <!-- QR Scanner Screen -->
+  <div class="overlay-screen" id="scannerScreen">
+    <div class="overlay-top">
+      <button class="back-btn" onclick="closeScanner()">Back</button>
+      <strong>Scan QR Code</strong>
+      <span style="width: 48px;"></span>
+    </div>
+    <div class="scanner-wrap">
+      <div class="cam-box">
+        <video id="videoPreview" playsinline muted></video>
+        <canvas id="scanCanvas" style="display: none;"></canvas>
+      </div>
+      <div class="cam-hint" id="scanStatusText">QR कोड को फ्रेम के भीतर रखें</div>
+
+      <!-- Optional test input if testing without a second camera/QR -->
+      <div class="manual-qr-box">
+        <div class="input-group" style="margin-bottom: 8px;">
+          <label for="testQrPayload">Test UPI QR String (यदि बिना कैमरे के परखना हो)</label>
+          <input
+            type="text"
+            id="testQrPayload"
+            placeholder="upi://pay?pa=ramesh.kumar@okaxis&pn=Ramesh Kumar&am=250"
+          />
+        </div>
+        <button type="button" class="primary-btn" onclick="applyQrString(document.getElementById('testQrPayload').value)">
+          Apply QR Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SBI Account Balance Screen -->
+  <div class="overlay-screen" id="sbiScreen">
+    <div class="overlay-top">
+      <button class="back-btn" onclick="closeSbiBalance()">Back</button>
+      <strong>Bank Balance</strong>
+      <span style="width: 48px;"></span>
+    </div>
+    <div class="sbi-card">
+      <div class="sbi-header">
+        <div>
+          <div style="font-size: 16px; font-weight: 800; color: #18181b;">State Bank of India</div>
+          <div style="font-size: 12px; color: #52525b;">Savings Account ••4821</div>
+        </div>
+        <div class="sbi-badge">SBI</div>
+      </div>
+      <div style="font-size: 12px; color: #52525b;">Available Balance</div>
+      <div class="balance-big" id="sbiBalanceAmount">₹50,000.00</div>
+      <div class="meta-row">
+        <span>Account Holder</span>
+        <strong>Kundan Kumar</strong>
+      </div>
+      <div class="meta-row">
+        <span>UPI Lite / Primary</span>
+        <strong>SBI Primary</strong>
+      </div>
+      <div style="margin-top: 14px;">
+        <button class="primary-btn" onclick="closeSbiBalance()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Successful Screen -->
+  <div class="overlay-screen" id="successScreen">
+    <div class="overlay-top">
+      <button class="back-btn" onclick="closeSuccessScreen()">Done</button>
+      <strong>Payment Status</strong>
+      <span style="width: 48px;"></span>
+    </div>
+    <div class="success-wrap">
+      <div class="check-circle">✓</div>
+      <div class="success-title">Payment Successful</div>
+      <div style="font-size: 12px; color: #52525b;" id="successDateTime"></div>
+      <div class="success-amt" id="successAmount">₹0</div>
+      <div class="receipt-box">
+        <div class="meta-row">
+          <span>Paid To</span>
+          <strong id="successToName">-</strong>
+        </div>
+        <div class="meta-row">
+          <span>UPI ID / Number</span>
+          <strong id="successToUpi">-</strong>
+        </div>
+        <div class="meta-row">
+          <span>Debited From</span>
+          <strong>State Bank of India ••4821</strong>
+        </div>
+        <div class="meta-row">
+          <span>UTR / Ref No.</span>
+          <strong id="successRef">-</strong>
+        </div>
+      </div>
+      <button class="primary-btn" onclick="closeSuccessScreen()">Back to Home</button>
+    </div>
+  </div>
+
+  <!-- UPI PIN Modal -->
+  <div class="pin-backdrop" id="pinModal">
+    <div class="pin-box">
+      <div style="font-size: 16px; font-weight: 800; color: #5f259f;">Enter UPI PIN</div>
+      <div style="font-size: 12px; color: #52525b; margin-top: 4px;" id="pinSubText"></div>
+      <input type="password" class="pin-field" id="upiPinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div class="pin-actions">
+        <button class="pin-cancel" onclick="closePinModal()">Cancel</button>
+        <button class="pin-ok" onclick="completePayment()">Pay</button>
       </div>
     </div>
   </div>
 
   <script>
-    let balance = 20000;
-    let hidden = false;
-    let soundEnabled = true;
+    let sbiBalance = 50000;
+    let soundOn = true;
     let audioCtx = null;
-    let pendingTx = null;
+    let cameraStream = null;
+    let rafId = null;
+    let draftPayment = null;
 
-    let scanStream = null;
-    let scanFrameId = null;
-
-    function playTone(freq = 660, duration = 0.16) {
-      if (!soundEnabled) return;
+    function playSound(freq = 680, duration = 0.16) {
+      if (!soundOn) return;
       try {
         if (!audioCtx) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -470,202 +746,251 @@
         const gain = audioCtx.createGain();
         osc.type = "sine";
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
-      } catch (err) {}
+      } catch (e) {}
+    }
+
+    function playSuccessChime() {
+      playSound(660, 0.12);
+      setTimeout(() => playSound(880, 0.2), 110);
     }
 
     function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById("soundBtn").textContent = "Sound: " + (soundEnabled ? "ON" : "OFF");
-      if (soundEnabled) playTone(520, 0.1);
+      soundOn = !soundOn;
+      document.getElementById("soundToggle").textContent = soundOn ? "Sound ON" : "Sound OFF";
+      if (soundOn) playSound(540, 0.1);
     }
 
-    function toggleQR() {
-      stopQRScanner();
-      playTone(600, 0.09);
-      const qr = document.getElementById("qrBox");
-      qr.style.display = qr.style.display === "block" ? "none" : "block";
+    function focusTarget(label) {
+      playSound(580, 0.08);
+      document.getElementById("paySectionTitle").textContent = "Send Money • " + label;
+      document.getElementById("upiInput").focus();
     }
 
-    async function startQRScanner() {
-      document.getElementById("qrBox").style.display = "none";
-      const scannerBox = document.getElementById("scannerBox");
-      const statusEl = document.getElementById("scannerStatus");
-      const video = document.getElementById("qrVideo");
+    function openSbiBalance() {
+      playSound(620, 0.1);
+      document.getElementById("sbiBalanceAmount").textContent =
+        "₹" + sbiBalance.toLocaleString("en-IN") + ".00";
+      document.getElementById("sbiScreen").style.display = "block";
+    }
+
+    function closeSbiBalance() {
+      document.getElementById("sbiScreen").style.display = "none";
+    }
+
+    async function openScanner() {
+      playSound(600, 0.09);
+      document.getElementById("scannerScreen").style.display = "block";
+      const statusText = document.getElementById("scanStatusText");
+      const video = document.getElementById("videoPreview");
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert("इस ब्राउज़र में कैमरा स्कैन समर्थित नहीं है।");
+        statusText.textContent = "कैमरा उपलब्ध नहीं है। नीचे Test UPI QR String से परखें।";
         return;
       }
 
-      if (typeof jsQR !== "function") {
-        alert("QR स्कैनर लाइब्रेरी लोड नहीं हो सकी।");
-        return;
-      }
-
-      stopQRScanner();
-      scannerBox.style.display = "block";
-      statusEl.textContent = "कैमरा चालू हो रहा है...";
-      playTone(620, 0.08);
+      stopCameraStream();
+      statusText.textContent = "कैमरा शुरू हो रहा है...";
 
       try {
-        scanStream = await navigator.mediaDevices.getUserMedia({
+        cameraStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: "environment" } }
         });
-        video.srcObject = scanStream;
+        video.srcObject = cameraStream;
         await video.play();
-        statusEl.textContent = "QR कोड स्कैन करें...";
-        scanLoop();
+        statusText.textContent = "QR कोड को फ्रेम के भीतर रखें";
+        tickCameraScan();
       } catch (err) {
-        statusEl.textContent = "कैमरा अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है।";
-        playTone(240, 0.2);
+        statusText.textContent = "कैमरा अनुमति नहीं मिली या कैमरा बंद है।";
       }
     }
 
-    function scanLoop() {
-      const video = document.getElementById("qrVideo");
-      const canvas = document.getElementById("qrCanvas");
-      const statusEl = document.getElementById("scannerStatus");
+    function tickCameraScan() {
+      const video = document.getElementById("videoPreview");
+      const canvas = document.getElementById("scanCanvas");
+      if (!cameraStream) return;
 
-      if (!scanStream) return;
-
-      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+      if (video.readyState === video.HAVE_ENOUGH_DATA && typeof jsQR === "function") {
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const code = jsQR(imageData.data, canvas.width, canvas.height, {
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const result = jsQR(img.data, canvas.width, canvas.height, {
           inversionAttempts: "dontInvert"
         });
-
-        if (code && code.data) {
-          handleScannedQR(code.data);
+        if (result && result.data) {
+          applyQrString(result.data);
           return;
         }
       }
 
-      scanFrameId = requestAnimationFrame(scanLoop);
+      rafId = requestAnimationFrame(tickCameraScan);
     }
 
-    function handleScannedQR(rawData) {
-      playTone(820, 0.16);
-      stopQRScanner();
+    function stopCameraStream() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById("videoPreview");
+      if (video) video.srcObject = null;
+    }
 
-      let recipient = rawData.trim();
+    function closeScanner() {
+      stopCameraStream();
+      document.getElementById("scannerScreen").style.display = "none";
+    }
+
+    function deriveNameFromUpi(upi) {
+      const handle = upi.split("@")[0] || upi;
+      const cleaned = handle.replace(/[._-]+/g, " ").trim();
+      if (!cleaned) return "UPI Merchant";
+      return cleaned
+        .split(/\s+/)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(" ");
+    }
+
+    function applyQrString(rawText) {
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) return;
+
+      playSound(820, 0.14);
+      closeScanner();
+
+      let upiId = trimmed;
+      let payeeName = "";
       let amount = "";
 
-      if (rawData.toLowerCase().startsWith("upi://pay")) {
+      if (trimmed.toLowerCase().startsWith("upi://pay")) {
         try {
-          const parsed = new URL(rawData);
-          const pa = parsed.searchParams.get("pa");
-          const am = parsed.searchParams.get("am");
-          if (pa) recipient = pa;
-          if (am && !isNaN(Number(am)) && Number(am) > 0) amount = am;
-        } catch (err) {}
+          const urlObj = new URL(trimmed);
+          const pa = urlObj.searchParams.get("pa");
+          const pn = urlObj.searchParams.get("pn");
+          const am = urlObj.searchParams.get("am");
+          if (pa) upiId = pa.trim();
+          if (pn) payeeName = decodeURIComponent(pn).trim();
+          if (am && !isNaN(Number(am)) && Number(am) > 0) amount = am.trim();
+        } catch (e) {}
       }
 
-      document.getElementById("formHeading").textContent = "Pay via Scanned QR";
-      document.getElementById("targetInput").value = recipient;
+      if (!payeeName) {
+        payeeName = deriveNameFromUpi(upiId);
+      }
+
+      document.getElementById("payeeNameInput").value = payeeName;
+      document.getElementById("upiInput").value = upiId;
       if (amount) {
-        document.getElementById("amtInput").value = amount;
-      } else {
-        document.getElementById("amtInput").focus();
+        document.getElementById("amountInput").value = amount;
+      }
+
+      document.getElementById("scannedNameText").textContent = payeeName;
+      document.getElementById("scannedUpiText").textContent = upiId;
+      document.getElementById("scannedInfoBox").style.display = "block";
+      document.getElementById("paySectionTitle").textContent = "Pay to " + payeeName;
+
+      if (!amount) {
+        document.getElementById("amountInput").focus();
       }
     }
 
-    function stopQRScanner() {
-      if (scanFrameId) {
-        cancelAnimationFrame(scanFrameId);
-        scanFrameId = null;
-      }
-      if (scanStream) {
-        scanStream.getTracks().forEach((track) => track.stop());
-        scanStream = null;
-      }
-      const video = document.getElementById("qrVideo");
-      if (video) video.srcObject = null;
-      const box = document.getElementById("scannerBox");
-      if (box) box.style.display = "none";
-    }
-
-    function setAction(name) {
-      stopQRScanner();
-      playTone(580, 0.08);
-      document.getElementById("formHeading").textContent = "Pay via " + name;
-      document.getElementById("targetInput").focus();
-    }
-
-    function toggleBalance() {
-      playTone(620, 0.09);
-      hidden = !hidden;
-      document.getElementById("balText").textContent = hidden
-        ? "Balance: ••••••"
-        : "Balance: ₹" + balance.toLocaleString("en-IN");
-    }
-
-    document.getElementById("demoForm").addEventListener("submit", function (e) {
+    document.getElementById("sendMoneyForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      stopQRScanner();
-      const target = document.getElementById("targetInput").value.trim();
-      const amt = Number(document.getElementById("amtInput").value);
-      if (!target || amt <= 0) return;
+      const name = document.getElementById("payeeNameInput").value.trim();
+      const upi = document.getElementById("upiInput").value.trim();
+      const amt = Number(document.getElementById("amountInput").value);
 
-      if (amt > balance) {
-        playTone(240, 0.22);
-        alert("डेमो बैलेंस कम है!");
+      if (!name || !upi || amt <= 0) return;
+
+      if (amt > sbiBalance) {
+        playSound(240, 0.22);
+        alert("पर्याप्त बैलेंस नहीं है।");
         return;
       }
 
-      playTone(550, 0.08);
-      pendingTx = { target, amt };
-      document.getElementById("pinSummary").textContent =
-        `Pay ₹${amt.toLocaleString("en-IN")} to ${target} (Demo)`;
-      document.getElementById("pinInput").value = "";
+      playSound(560, 0.08);
+      draftPayment = { name, upi, amt };
+      document.getElementById("pinSubText").textContent =
+        `Paying ₹${amt.toLocaleString("en-IN")} to ${name} (${upi})`;
+      document.getElementById("upiPinInput").value = "";
       document.getElementById("pinModal").style.display = "flex";
-      document.getElementById("pinInput").focus();
+      document.getElementById("upiPinInput").focus();
     });
 
     function closePinModal() {
-      pendingTx = null;
+      draftPayment = null;
       document.getElementById("pinModal").style.display = "none";
     }
 
-    function confirmPinPayment() {
-      const pin = document.getElementById("pinInput").value.trim();
+    function formatNowDateTime() {
+      const now = new Date();
+      return now.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+    }
+
+    function completePayment() {
+      const pin = document.getElementById("upiPinInput").value.trim();
       if (!/^\d{4}$/.test(pin)) {
-        playTone(240, 0.2);
-        alert("कृपया 4 अंकों का डेमो PIN डालें।");
+        playSound(240, 0.2);
+        alert("कृपया 4 अंकों का PIN डालें।");
         return;
       }
 
-      if (!pendingTx) return;
-      const { target, amt } = pendingTx;
+      if (!draftPayment) return;
+      const { name, upi, amt } = draftPayment;
+      sbiBalance -= amt;
 
-      balance -= amt;
-      if (!hidden) {
-        document.getElementById("balText").textContent = "Balance: ₹" + balance.toLocaleString("en-IN");
-      }
+      const timeStr = formatNowDateTime();
+      const utr = String(Math.floor(100000000000 + Math.random() * 900000000000));
 
-      playTone(780, 0.18);
+      document.getElementById("pinModal").style.display = "none";
+      playSuccessChime();
 
-      const row = document.createElement("div");
-      row.className = "tx-row";
-      row.innerHTML = `
+      document.getElementById("successDateTime").textContent = timeStr;
+      document.getElementById("successAmount").textContent = "₹" + amt.toLocaleString("en-IN");
+      document.getElementById("successToName").textContent = name;
+      document.getElementById("successToUpi").textContent = upi;
+      document.getElementById("successRef").textContent = utr;
+      document.getElementById("successScreen").style.display = "block";
+
+      const txRow = document.createElement("div");
+      txRow.className = "tx-item";
+      txRow.innerHTML = `
         <div>
-          <div><strong>${target}</strong></div>
-          <div class="tx-ok">Success (Demo)</div>
+          <div><strong>${name}</strong></div>
+          <div class="tx-time">${upi} • ${timeStr}</div>
         </div>
-        <strong>₹${amt.toLocaleString("en-IN")}</strong>
+        <div style="text-align:right;">
+          <div><strong>₹${amt.toLocaleString("en-IN")}</strong></div>
+          <div class="tx-status">Paid</div>
+        </div>
       `;
-      document.getElementById("txList").prepend(row);
-      document.getElementById("demoForm").reset();
-      closePinModal();
+      document.getElementById("txHistory").prepend(txRow);
+
+      document.getElementById("sendMoneyForm").reset();
+      document.getElementById("scannedInfoBox").style.display = "none";
+      draftPayment = null;
+    }
+
+    function closeSuccessScreen() {
+      document.getElementById("successScreen").style.display = "none";
     }
   </script>
 </body>
