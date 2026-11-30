@@ -32,7 +32,7 @@
       position: relative;
     }
 
-    /* Top Header like PhonePe style */
+    /* Top Header */
     .top-header {
       background: #5f259f;
       color: #ffffff;
@@ -249,14 +249,34 @@
       background: #4b1b80;
     }
 
-    /* History */
+    .secondary-btn {
+      width: 100%;
+      padding: 11px;
+      border: 1.5px solid #5f259f;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #5f259f;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Clickable History Items */
     .tx-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 11px 8px;
       border-bottom: 1px solid #f4f4f5;
       font-size: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .tx-item:hover {
+      background: #f5f3ff;
     }
 
     .tx-item:last-child {
@@ -275,7 +295,7 @@
       font-weight: 700;
     }
 
-    /* Full Screen Overlay Views (Scanner, SBI Balance, Payment Success) */
+    /* Full Screen Overlay Views */
     .overlay-screen {
       display: none;
       position: fixed;
@@ -322,7 +342,7 @@
 
     .cam-box video {
       width: 100%;
-      height: 300px;
+      height: 290px;
       object-fit: cover;
       display: block;
     }
@@ -334,13 +354,9 @@
       font-weight: 600;
     }
 
-    .manual-qr-box {
+    .gallery-box {
       max-width: 360px;
-      margin: 14px auto 0;
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 14px;
-      text-align: left;
+      margin: 12px auto 0;
     }
 
     /* SBI Balance Card */
@@ -387,7 +403,7 @@
       padding: 6px 0;
     }
 
-    /* Success Screen */
+    /* Payment Successful Screen */
     .success-wrap {
       max-width: 380px;
       margin: 22px auto;
@@ -435,7 +451,7 @@
       margin-bottom: 16px;
     }
 
-    /* PIN Modal */
+    /* UPI PIN Modal */
     .pin-backdrop {
       display: none;
       position: fixed;
@@ -495,7 +511,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header with QR Scan Button on Right like PhonePe -->
+    <!-- Top Header -->
     <div class="top-header">
       <div class="user-left">
         <div class="avatar-box">SBI</div>
@@ -545,7 +561,7 @@
           <div class="tile-icon">@</div>
           <span class="tile-label">To UPI ID</span>
         </button>
-        <button class="tile-btn" onclick="openSbiBalance()">
+        <button class="tile-btn" onclick="requestBalancePin()">
           <div class="tile-icon">₹</div>
           <span class="tile-label">Check Balance</span>
         </button>
@@ -601,22 +617,16 @@
       </form>
     </div>
 
-    <!-- Transactions -->
+    <!-- History (Click any row to view receipt with exact transaction time) -->
     <div class="card">
-      <div class="card-title">Transactions</div>
+      <div class="card-title">History</div>
       <div id="txHistory">
-        <div class="tx-item">
-          <div>
-            <div><strong>State Bank of India</strong></div>
-            <div class="tx-time">Account Balance Ready</div>
-          </div>
-          <div class="tx-status">Active</div>
-        </div>
+        <div class="tx-time" id="emptyHistoryHint">अभी कोई पेमेंट हिस्ट्री नहीं है। पेमेंट करने पर यहाँ दिखेगी।</div>
       </div>
     </div>
   </div>
 
-  <!-- QR Scanner Screen -->
+  <!-- QR Scanner Screen (Camera + Gallery Photo Upload) -->
   <div class="overlay-screen" id="scannerScreen">
     <div class="overlay-top">
       <button class="back-btn" onclick="closeScanner()">Back</button>
@@ -630,18 +640,20 @@
       </div>
       <div class="cam-hint" id="scanStatusText">QR कोड को फ्रेम के भीतर रखें</div>
 
-      <!-- Optional test input if testing without a second camera/QR -->
-      <div class="manual-qr-box">
-        <div class="input-group" style="margin-bottom: 8px;">
-          <label for="testQrPayload">Test UPI QR String (यदि बिना कैमरे के परखना हो)</label>
-          <input
-            type="text"
-            id="testQrPayload"
-            placeholder="upi://pay?pa=ramesh.kumar@okaxis&pn=Ramesh Kumar&am=250"
-          />
-        </div>
-        <button type="button" class="primary-btn" onclick="applyQrString(document.getElementById('testQrPayload').value)">
-          Apply QR Data
+      <div class="gallery-box">
+        <input
+          type="file"
+          id="galleryQrInput"
+          accept="image/*"
+          style="display: none;"
+          onchange="handleGalleryPhoto(event)"
+        />
+        <button
+          type="button"
+          class="secondary-btn"
+          onclick="document.getElementById('galleryQrInput').click()"
+        >
+          Choose QR from Gallery
         </button>
       </div>
     </div>
@@ -669,8 +681,8 @@
         <strong>Kundan Kumar</strong>
       </div>
       <div class="meta-row">
-        <span>UPI Lite / Primary</span>
-        <strong>SBI Primary</strong>
+        <span>Bank</span>
+        <strong>State Bank of India</strong>
       </div>
       <div style="margin-top: 14px;">
         <button class="primary-btn" onclick="closeSbiBalance()">Done</button>
@@ -704,6 +716,10 @@
           <strong>State Bank of India ••4821</strong>
         </div>
         <div class="meta-row">
+          <span>Payment Time</span>
+          <strong id="successExactTime">-</strong>
+        </div>
+        <div class="meta-row">
           <span>UTR / Ref No.</span>
           <strong id="successRef">-</strong>
         </div>
@@ -712,26 +728,36 @@
     </div>
   </div>
 
-  <!-- UPI PIN Modal -->
+  <!-- Strict PIN Modal (Only 2580 is accepted) -->
   <div class="pin-backdrop" id="pinModal">
     <div class="pin-box">
       <div style="font-size: 16px; font-weight: 800; color: #5f259f;">Enter UPI PIN</div>
       <div style="font-size: 12px; color: #52525b; margin-top: 4px;" id="pinSubText"></div>
-      <input type="password" class="pin-field" id="upiPinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <input
+        type="password"
+        class="pin-field"
+        id="upiPinInput"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="••••"
+      />
       <div class="pin-actions">
         <button class="pin-cancel" onclick="closePinModal()">Cancel</button>
-        <button class="pin-ok" onclick="completePayment()">Pay</button>
+        <button class="pin-ok" onclick="verifyPinAndProceed()">Confirm</button>
       </div>
     </div>
   </div>
 
   <script>
+    const CORRECT_PIN = "2580";
     let sbiBalance = 50000;
     let soundOn = true;
     let audioCtx = null;
     let cameraStream = null;
     let rafId = null;
+    let pinPurpose = null; // "balance" or "payment"
     let draftPayment = null;
+    const transactions = [];
 
     function playSound(freq = 680, duration = 0.16) {
       if (!soundOn) return;
@@ -772,8 +798,25 @@
       document.getElementById("upiInput").focus();
     }
 
-    function openSbiBalance() {
+    function openPinModal(purpose, subtitleText) {
+      pinPurpose = purpose;
+      document.getElementById("pinSubText").textContent = subtitleText;
+      document.getElementById("upiPinInput").value = "";
+      document.getElementById("pinModal").style.display = "flex";
+      document.getElementById("upiPinInput").focus();
+    }
+
+    function closePinModal() {
+      pinPurpose = null;
+      document.getElementById("pinModal").style.display = "none";
+    }
+
+    function requestBalancePin() {
       playSound(620, 0.1);
+      openPinModal("balance", "State Bank of India बैलेंस देखने के लिए UPI PIN डालें");
+    }
+
+    function showSbiBalanceScreen() {
       document.getElementById("sbiBalanceAmount").textContent =
         "₹" + sbiBalance.toLocaleString("en-IN") + ".00";
       document.getElementById("sbiScreen").style.display = "block";
@@ -790,7 +833,7 @@
       const video = document.getElementById("videoPreview");
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusText.textContent = "कैमरा उपलब्ध नहीं है। नीचे Test UPI QR String से परखें।";
+        statusText.textContent = "कैमरा उपलब्ध नहीं है। नीचे Choose QR from Gallery से फोटो चुनें।";
         return;
       }
 
@@ -803,10 +846,10 @@
         });
         video.srcObject = cameraStream;
         await video.play();
-        statusText.textContent = "QR कोड को फ्रेम के भीतर रखें";
+        statusText.textContent = "QR कोड को फ्रेम के भीतर रखें या Gallery से फोटो चुनें";
         tickCameraScan();
       } catch (err) {
-        statusText.textContent = "कैमरा अनुमति नहीं मिली या कैमरा बंद है।";
+        statusText.textContent = "कैमरा बंद है। नीचे Choose QR from Gallery से फोटो चुनें।";
       }
     }
 
@@ -831,6 +874,40 @@
       }
 
       rafId = requestAnimationFrame(tickCameraScan);
+    }
+
+    function handleGalleryPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const statusText = document.getElementById("scanStatusText");
+      statusText.textContent = "गैलरी फोटो से QR पढ़ा जा रहा है...";
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.getElementById("scanCanvas");
+          const ctx = canvas.getContext("2d");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const decoded = typeof jsQR === "function"
+            ? jsQR(imageData.data, canvas.width, canvas.height, { inversionAttempts: "attemptBoth" })
+            : null;
+
+          if (decoded && decoded.data) {
+            applyQrString(decoded.data);
+          } else {
+            playSound(240, 0.2);
+            statusText.textContent = "इस फोटो में साफ QR कोड नहीं मिला। कृपया दूसरी QR फोटो चुनें।";
+          }
+          event.target.value = "";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function stopCameraStream() {
@@ -920,19 +997,35 @@
 
       playSound(560, 0.08);
       draftPayment = { name, upi, amt };
-      document.getElementById("pinSubText").textContent =
-        `Paying ₹${amt.toLocaleString("en-IN")} to ${name} (${upi})`;
-      document.getElementById("upiPinInput").value = "";
-      document.getElementById("pinModal").style.display = "flex";
-      document.getElementById("upiPinInput").focus();
+      openPinModal("payment", `Paying ₹${amt.toLocaleString("en-IN")} to ${name} (${upi})`);
     });
 
-    function closePinModal() {
-      draftPayment = null;
-      document.getElementById("pinModal").style.display = "none";
+    function verifyPinAndProceed() {
+      const enteredPin = document.getElementById("upiPinInput").value.trim();
+      if (enteredPin !== CORRECT_PIN) {
+        playSound(240, 0.22);
+        alert("गलत PIN! केवल सही PIN डालें।");
+        document.getElementById("upiPinInput").value = "";
+        document.getElementById("upiPinInput").focus();
+        return;
+      }
+
+      const currentPurpose = pinPurpose;
+      closePinModal();
+
+      if (currentPurpose === "balance") {
+        playSound(760, 0.14);
+        showSbiBalanceScreen();
+        return;
+      }
+
+      if (currentPurpose === "payment" && draftPayment) {
+        processCompletedPayment(draftPayment);
+        draftPayment = null;
+      }
     }
 
-    function formatNowDateTime() {
+    function formatRealTimestamp() {
       const now = new Date();
       return now.toLocaleString("en-IN", {
         day: "2-digit",
@@ -945,48 +1038,70 @@
       });
     }
 
-    function completePayment() {
-      const pin = document.getElementById("upiPinInput").value.trim();
-      if (!/^\d{4}$/.test(pin)) {
-        playSound(240, 0.2);
-        alert("कृपया 4 अंकों का PIN डालें।");
-        return;
-      }
-
-      if (!draftPayment) return;
-      const { name, upi, amt } = draftPayment;
+    function processCompletedPayment(txData) {
+      const { name, upi, amt } = txData;
       sbiBalance -= amt;
 
-      const timeStr = formatNowDateTime();
+      const exactTime = formatRealTimestamp();
       const utr = String(Math.floor(100000000000 + Math.random() * 900000000000));
 
-      document.getElementById("pinModal").style.display = "none";
-      playSuccessChime();
+      const record = {
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        name,
+        upi,
+        amt,
+        time: exactTime,
+        utr
+      };
 
-      document.getElementById("successDateTime").textContent = timeStr;
-      document.getElementById("successAmount").textContent = "₹" + amt.toLocaleString("en-IN");
-      document.getElementById("successToName").textContent = name;
-      document.getElementById("successToUpi").textContent = upi;
-      document.getElementById("successRef").textContent = utr;
-      document.getElementById("successScreen").style.display = "block";
-
-      const txRow = document.createElement("div");
-      txRow.className = "tx-item";
-      txRow.innerHTML = `
-        <div>
-          <div><strong>${name}</strong></div>
-          <div class="tx-time">${upi} • ${timeStr}</div>
-        </div>
-        <div style="text-align:right;">
-          <div><strong>₹${amt.toLocaleString("en-IN")}</strong></div>
-          <div class="tx-status">Paid</div>
-        </div>
-      `;
-      document.getElementById("txHistory").prepend(txRow);
+      transactions.unshift(record);
+      renderHistoryList();
+      openReceiptScreen(record, true);
 
       document.getElementById("sendMoneyForm").reset();
       document.getElementById("scannedInfoBox").style.display = "none";
-      draftPayment = null;
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById("txHistory");
+      if (transactions.length === 0) {
+        container.innerHTML = `<div class="tx-time">अभी कोई पेमेंट हिस्ट्री नहीं है। पेमेंट करने पर यहाँ दिखेगी।</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      transactions.forEach((tx) => {
+        const row = document.createElement("div");
+        row.className = "tx-item";
+        row.onclick = () => {
+          playSound(640, 0.09);
+          openReceiptScreen(tx, false);
+        };
+        row.innerHTML = `
+          <div>
+            <div><strong>${tx.name}</strong></div>
+            <div class="tx-time">${tx.upi} • ${tx.time}</div>
+          </div>
+          <div style="text-align:right;">
+            <div><strong>₹${tx.amt.toLocaleString("en-IN")}</strong></div>
+            <div class="tx-status">Paid</div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function openReceiptScreen(tx, isNewPayment) {
+      if (isNewPayment) {
+        playSuccessChime();
+      }
+      document.getElementById("successDateTime").textContent = tx.time;
+      document.getElementById("successAmount").textContent = "₹" + tx.amt.toLocaleString("en-IN");
+      document.getElementById("successToName").textContent = tx.name;
+      document.getElementById("successToUpi").textContent = tx.upi;
+      document.getElementById("successExactTime").textContent = tx.time;
+      document.getElementById("successRef").textContent = tx.utr;
+      document.getElementById("successScreen").style.display = "block";
     }
 
     function closeSuccessScreen() {
