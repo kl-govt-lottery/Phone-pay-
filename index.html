@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuickPay Demo UI</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -39,7 +40,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .app-name {
@@ -49,7 +52,8 @@
 
     .top-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
@@ -175,7 +179,7 @@
       border: 1px dashed #9ca3af;
       border-radius: 14px;
       background: #faf5ff;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .qr-pattern {
@@ -191,6 +195,42 @@
         linear-gradient(transparent 75%, #111827 75%);
       background-size: 24px 24px;
       background-color: #ffffff;
+    }
+
+    /* Camera Scanner Box */
+    .scanner-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #1f1235;
+      text-align: center;
+    }
+
+    .scanner-video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      background: #000;
+      object-fit: cover;
+    }
+
+    .scanner-status {
+      color: #e9d5ff;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .stop-scan-btn {
+      margin-top: 8px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* PIN Modal */
@@ -290,6 +330,7 @@
       <div class="top-row">
         <div class="app-name">QuickPay Demo</div>
         <div class="top-actions">
+          <button class="pill-btn" onclick="startQRScanner()">Scan QR</button>
           <button class="pill-btn" onclick="toggleQR()">QR Code</button>
           <button class="pill-btn" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
         </div>
@@ -303,6 +344,13 @@
         <div style="font-size: 12px; font-weight: 700; color: #3b126b;">Demo Receive QR</div>
         <div class="qr-pattern"></div>
         <div style="font-size: 11px; color: #4b5563;">Scan for Demo Payment (demo@pay)</div>
+      </div>
+
+      <div class="scanner-box" id="scannerBox">
+        <video id="qrVideo" class="scanner-video" playsinline muted></video>
+        <canvas id="qrCanvas" style="display: none;"></canvas>
+        <div class="scanner-status" id="scannerStatus">QR कोड को कैमरे के सामने रखें...</div>
+        <button type="button" class="stop-scan-btn" onclick="stopQRScanner()">Stop Scan</button>
       </div>
     </div>
 
@@ -406,6 +454,9 @@
     let audioCtx = null;
     let pendingTx = null;
 
+    let scanStream = null;
+    let scanFrameId = null;
+
     function playTone(freq = 660, duration = 0.16) {
       if (!soundEnabled) return;
       try {
@@ -435,12 +486,116 @@
     }
 
     function toggleQR() {
+      stopQRScanner();
       playTone(600, 0.09);
       const qr = document.getElementById("qrBox");
       qr.style.display = qr.style.display === "block" ? "none" : "block";
     }
 
+    async function startQRScanner() {
+      document.getElementById("qrBox").style.display = "none";
+      const scannerBox = document.getElementById("scannerBox");
+      const statusEl = document.getElementById("scannerStatus");
+      const video = document.getElementById("qrVideo");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("इस ब्राउज़र में कैमरा स्कैन समर्थित नहीं है।");
+        return;
+      }
+
+      if (typeof jsQR !== "function") {
+        alert("QR स्कैनर लाइब्रेरी लोड नहीं हो सकी।");
+        return;
+      }
+
+      stopQRScanner();
+      scannerBox.style.display = "block";
+      statusEl.textContent = "कैमरा चालू हो रहा है...";
+      playTone(620, 0.08);
+
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } }
+        });
+        video.srcObject = scanStream;
+        await video.play();
+        statusEl.textContent = "QR कोड स्कैन करें...";
+        scanLoop();
+      } catch (err) {
+        statusEl.textContent = "कैमरा अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है।";
+        playTone(240, 0.2);
+      }
+    }
+
+    function scanLoop() {
+      const video = document.getElementById("qrVideo");
+      const canvas = document.getElementById("qrCanvas");
+      const statusEl = document.getElementById("scannerStatus");
+
+      if (!scanStream) return;
+
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(imageData.data, canvas.width, canvas.height, {
+          inversionAttempts: "dontInvert"
+        });
+
+        if (code && code.data) {
+          handleScannedQR(code.data);
+          return;
+        }
+      }
+
+      scanFrameId = requestAnimationFrame(scanLoop);
+    }
+
+    function handleScannedQR(rawData) {
+      playTone(820, 0.16);
+      stopQRScanner();
+
+      let recipient = rawData.trim();
+      let amount = "";
+
+      if (rawData.toLowerCase().startsWith("upi://pay")) {
+        try {
+          const parsed = new URL(rawData);
+          const pa = parsed.searchParams.get("pa");
+          const am = parsed.searchParams.get("am");
+          if (pa) recipient = pa;
+          if (am && !isNaN(Number(am)) && Number(am) > 0) amount = am;
+        } catch (err) {}
+      }
+
+      document.getElementById("formHeading").textContent = "Pay via Scanned QR";
+      document.getElementById("targetInput").value = recipient;
+      if (amount) {
+        document.getElementById("amtInput").value = amount;
+      } else {
+        document.getElementById("amtInput").focus();
+      }
+    }
+
+    function stopQRScanner() {
+      if (scanFrameId) {
+        cancelAnimationFrame(scanFrameId);
+        scanFrameId = null;
+      }
+      if (scanStream) {
+        scanStream.getTracks().forEach((track) => track.stop());
+        scanStream = null;
+      }
+      const video = document.getElementById("qrVideo");
+      if (video) video.srcObject = null;
+      const box = document.getElementById("scannerBox");
+      if (box) box.style.display = "none";
+    }
+
     function setAction(name) {
+      stopQRScanner();
       playTone(580, 0.08);
       document.getElementById("formHeading").textContent = "Pay via " + name;
       document.getElementById("targetInput").focus();
@@ -456,6 +611,7 @@
 
     document.getElementById("demoForm").addEventListener("submit", function (e) {
       e.preventDefault();
+      stopQRScanner();
       const target = document.getElementById("targetInput").value.trim();
       const amt = Number(document.getElementById("amtInput").value);
       if (!target || amt <= 0) return;
