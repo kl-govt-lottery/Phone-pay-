@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPI Pay Demo - Mobile UI</title>
+  <title>QuickPay Demo UI</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,83 +13,85 @@
     }
 
     body {
-      background: #eceff4;
+      background: #e5e7eb;
       display: flex;
       justify-content: center;
-      padding: 16px;
-      color: #1f2937;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 420px;
-      background: #f8f9fc;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-    }
-
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, #5f259f, #3b126b);
-      color: #ffffff;
-      padding: 18px 16px 24px;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .brand {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-
-    .wallet-strip {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    /* Sections */
-    .section {
-      background: #ffffff;
-      margin: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      padding: 12px;
       color: #111827;
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      text-align: center;
+    .phone-frame {
+      width: 100%;
+      max-width: 410px;
+      background: #f5f6fa;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
     }
 
-    .action-btn {
+    .top-bar {
+      background: linear-gradient(135deg, #5f259f, #381166);
+      color: #fff;
+      padding: 18px 16px 22px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .app-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .card {
+      background: #fff;
+      margin: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .tile {
       background: transparent;
       border: none;
       cursor: pointer;
@@ -99,15 +100,18 @@
       align-items: center;
       gap: 6px;
       padding: 6px 2px;
-      border-radius: 10px;
-      transition: background 0.15s ease;
+      border-radius: 12px;
     }
 
-    .action-btn:hover {
+    .tile:active {
+      transform: scale(0.97);
+    }
+
+    .tile:hover {
       background: #f3e8ff;
     }
 
-    .icon-circle {
+    .tile-icon {
       width: 44px;
       height: 44px;
       border-radius: 14px;
@@ -116,23 +120,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
     }
 
-    .action-label {
+    .tile-text {
       font-size: 11px;
-      line-height: 1.25;
       color: #374151;
-      font-weight: 500;
+      text-align: center;
+      line-height: 1.25;
     }
 
-    /* Payment Box */
-    .form-group {
+    .field {
       margin-bottom: 10px;
     }
 
-    .form-group label {
+    .field label {
       display: block;
       font-size: 12px;
       font-weight: 600;
@@ -140,40 +143,128 @@
       color: #4b5563;
     }
 
-    .form-group input,
-    .form-group select {
+    .field input {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #d1d5db;
       border-radius: 10px;
       font-size: 14px;
-      outline: none;
     }
 
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: #5f259f;
-    }
-
-    .pay-btn {
+    .submit-btn {
       width: 100%;
       padding: 12px;
+      background: #5f259f;
+      color: #fff;
       border: none;
       border-radius: 12px;
-      background: #5f259f;
-      color: #ffffff;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
     }
 
-    .pay-btn:hover {
-      background: #4b1b80;
+    .submit-btn:hover {
+      background: #491a7d;
     }
 
-    /* History */
-    .history-item {
+    /* Demo QR Pattern Box */
+    .qr-box {
+      display: none;
+      text-align: center;
+      padding: 14px;
+      border: 1px dashed #9ca3af;
+      border-radius: 14px;
+      background: #faf5ff;
+      margin-top: 8px;
+    }
+
+    .qr-pattern {
+      width: 132px;
+      height: 132px;
+      margin: 8px auto;
+      border: 6px solid #111827;
+      border-radius: 10px;
+      background-image:
+        linear-gradient(90deg, #111827 25%, transparent 25%),
+        linear-gradient(#111827 25%, transparent 25%),
+        linear-gradient(90deg, transparent 75%, #111827 75%),
+        linear-gradient(transparent 75%, #111827 75%);
+      background-size: 24px 24px;
+      background-color: #ffffff;
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #3b126b;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      letter-spacing: 10px;
+      text-align: center;
+      border: 1.5px solid #5f259f;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #5f259f;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tx-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -182,159 +273,244 @@
       font-size: 13px;
     }
 
-    .history-item:last-child {
+    .tx-row:last-child {
       border-bottom: none;
     }
 
-    .status-ok {
+    .tx-ok {
       color: #15803d;
-      font-weight: 600;
       font-size: 12px;
-    }
-
-    .amount-text {
-      font-weight: 700;
-      color: #111827;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <!-- Top Header -->
-    <div class="header">
-      <div class="header-top">
-        <div class="brand">UPI Pay UI</div>
-        <div class="badge">Demo Mode</div>
-      </div>
-      <div class="wallet-strip">
-        <span>UPI ID: <strong>user@upi</strong></span>
-        <span id="balanceDisplay">बैलेंस: ₹25,000</span>
-      </div>
-    </div>
-
-    <!-- Transfer Money -->
-    <div class="section">
-      <div class="section-title">Transfer Money</div>
-      <div class="grid-4">
-        <button class="action-btn" onclick="selectMode('Mobile Number')">
-          <div class="icon-circle">📱</div>
-          <span class="action-label">To Mobile</span>
-        </button>
-        <button class="action-btn" onclick="selectMode('UPI ID')">
-          <div class="icon-circle">@</div>
-          <span class="action-label">To UPI ID</span>
-        </button>
-        <button class="action-btn" onclick="selectMode('Bank Account')">
-          <div class="icon-circle">🏦</div>
-          <span class="action-label">To Bank</span>
-        </button>
-        <button class="action-btn" onclick="toggleBalance()">
-          <div class="icon-circle">₹</div>
-          <span class="action-label">Check Balance</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Recharge & Bills -->
-    <div class="section">
-      <div class="section-title">Recharge & Bills</div>
-      <div class="grid-4">
-        <button class="action-btn" onclick="selectMode('Mobile Recharge')">
-          <div class="icon-circle">📶</div>
-          <span class="action-label">Mobile</span>
-        </button>
-        <button class="action-btn" onclick="selectMode('Electricity Bill')">
-          <div class="icon-circle">💡</div>
-          <span class="action-label">Electricity</span>
-        </button>
-        <button class="action-btn" onclick="selectMode('DTH Recharge')">
-          <div class="icon-circle">📺</div>
-          <span class="action-label">DTH</span>
-        </button>
-        <button class="action-btn" onclick="selectMode('FASTag')">
-          <div class="icon-circle">🚗</div>
-          <span class="action-label">FASTag</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Quick Payment Form -->
-    <div class="section">
-      <div class="section-title" id="formTitle">Send Money (Mobile Number)</div>
-      <form id="payForm">
-        <div class="form-group">
-          <label for="recipient" id="recipientLabel">Mobile Number / UPI / Account</label>
-          <input type="text" id="recipient" placeholder="उदा. 9876543210 या name@upi" required />
+  <div class="phone-frame">
+    <div class="top-bar">
+      <div class="top-row">
+        <div class="app-name">QuickPay Demo</div>
+        <div class="top-actions">
+          <button class="pill-btn" onclick="toggleQR()">QR Code</button>
+          <button class="pill-btn" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
         </div>
-        <div class="form-group">
-          <label for="amount">Amount (₹)</label>
-          <input type="number" id="amount" placeholder="राशि दर्ज करें" min="1" required />
+      </div>
+      <div class="info-box">
+        <span>ID: <strong>demo@pay</strong></span>
+        <span id="balText">Balance: ₹20,000</span>
+      </div>
+
+      <div class="qr-box" id="qrBox">
+        <div style="font-size: 12px; font-weight: 700; color: #3b126b;">Demo Receive QR</div>
+        <div class="qr-pattern"></div>
+        <div style="font-size: 11px; color: #4b5563;">Scan for Demo Payment (demo@pay)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Transfer Money</div>
+      <div class="grid">
+        <button class="tile" onclick="setAction('Mobile Number')">
+          <div class="tile-icon">📱</div>
+          <span class="tile-text">To Mobile</span>
+        </button>
+        <button class="tile" onclick="setAction('UPI ID')">
+          <div class="tile-icon">@</div>
+          <span class="tile-text">To UPI ID</span>
+        </button>
+        <button class="tile" onclick="setAction('Bank Transfer')">
+          <div class="tile-icon">🏦</div>
+          <span class="tile-text">To Bank</span>
+        </button>
+        <button class="tile" onclick="toggleBalance()">
+          <div class="tile-icon">₹</div>
+          <span class="tile-text">Balance</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Recharge & Bills</div>
+      <div class="grid">
+        <button class="tile" onclick="setAction('Mobile Recharge')">
+          <div class="tile-icon">📶</div>
+          <span class="tile-text">Mobile</span>
+        </button>
+        <button class="tile" onclick="setAction('Electricity')">
+          <div class="tile-icon">💡</div>
+          <span class="tile-text">Electricity</span>
+        </button>
+        <button class="tile" onclick="setAction('DTH')">
+          <div class="tile-icon">📺</div>
+          <span class="tile-text">DTH</span>
+        </button>
+        <button class="tile" onclick="setAction('FASTag')">
+          <div class="tile-icon">🚗</div>
+          <span class="tile-text">FASTag</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="formHeading">Pay via Mobile Number</div>
+      <form id="demoForm">
+        <div class="field">
+          <label for="targetInput">Mobile Number / UPI / Account</label>
+          <input type="text" id="targetInput" placeholder="उदा. 9876543210" required />
         </div>
-        <button type="submit" class="pay-btn">Proceed to Pay</button>
+        <div class="field">
+          <label for="amtInput">Amount (₹)</label>
+          <input type="number" id="amtInput" placeholder="राशि डालें" min="1" required />
+        </div>
+        <button type="submit" class="submit-btn">Pay Now</button>
       </form>
     </div>
 
-    <!-- Recent Transactions -->
-    <div class="section">
-      <div class="section-title">Recent Activity</div>
-      <div id="historyList">
-        <div class="history-item">
+    <div class="card">
+      <div class="card-title">Recent History</div>
+      <div id="txList">
+        <div class="tx-row">
           <div>
-            <div><strong>Electricity Bill</strong></div>
-            <div class="status-ok">Completed (Demo)</div>
+            <div><strong>Sample Bill</strong></div>
+            <div class="tx-ok">Success (Demo)</div>
           </div>
-          <div class="amount-text">₹650</div>
+          <strong>₹499</strong>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    let balance = 25000;
-    let balanceHidden = false;
+  <!-- 4-Digit Demo PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <div class="modal-title">Enter 4-Digit Demo PIN</div>
+      <div class="modal-sub" id="pinSummary">Confirm Demo Payment</div>
+      <input
+        type="password"
+        class="pin-input"
+        id="pinInput"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="••••"
+      />
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closePinModal()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmPinPayment()">Confirm</button>
+      </div>
+    </div>
+  </div>
 
-    function selectMode(mode) {
-      document.getElementById("formTitle").textContent = "Pay via " + mode;
-      document.getElementById("recipient").value = "";
-      document.getElementById("recipient").focus();
+  <script>
+    let balance = 20000;
+    let hidden = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let pendingTx = null;
+
+    function playTone(freq = 660, duration = 0.16) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").textContent = "Sound: " + (soundEnabled ? "ON" : "OFF");
+      if (soundEnabled) playTone(520, 0.1);
+    }
+
+    function toggleQR() {
+      playTone(600, 0.09);
+      const qr = document.getElementById("qrBox");
+      qr.style.display = qr.style.display === "block" ? "none" : "block";
+    }
+
+    function setAction(name) {
+      playTone(580, 0.08);
+      document.getElementById("formHeading").textContent = "Pay via " + name;
+      document.getElementById("targetInput").focus();
     }
 
     function toggleBalance() {
-      balanceHidden = !balanceHidden;
-      const el = document.getElementById("balanceDisplay");
-      el.textContent = balanceHidden ? "बैलेंस: ••••••" : "बैलेंस: ₹" + balance.toLocaleString("en-IN");
+      playTone(620, 0.09);
+      hidden = !hidden;
+      document.getElementById("balText").textContent = hidden
+        ? "Balance: ••••••"
+        : "Balance: ₹" + balance.toLocaleString("en-IN");
     }
 
-    document.getElementById("payForm").addEventListener("submit", function (e) {
+    document.getElementById("demoForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const recipient = document.getElementById("recipient").value.trim();
-      const amount = Number(document.getElementById("amount").value);
+      const target = document.getElementById("targetInput").value.trim();
+      const amt = Number(document.getElementById("amtInput").value);
+      if (!target || amt <= 0) return;
 
-      if (!recipient || amount <= 0) return;
-
-      if (amount > balance) {
+      if (amt > balance) {
+        playTone(240, 0.22);
         alert("डेमो बैलेंस कम है!");
         return;
       }
 
-      balance -= amount;
-      if (!balanceHidden) {
-        document.getElementById("balanceDisplay").textContent = "बैलेंस: ₹" + balance.toLocaleString("en-IN");
+      playTone(550, 0.08);
+      pendingTx = { target, amt };
+      document.getElementById("pinSummary").textContent =
+        `Pay ₹${amt.toLocaleString("en-IN")} to ${target} (Demo)`;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").style.display = "flex";
+      document.getElementById("pinInput").focus();
+    });
+
+    function closePinModal() {
+      pendingTx = null;
+      document.getElementById("pinModal").style.display = "none";
+    }
+
+    function confirmPinPayment() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!/^\d{4}$/.test(pin)) {
+        playTone(240, 0.2);
+        alert("कृपया 4 अंकों का डेमो PIN डालें।");
+        return;
       }
 
-      const historyList = document.getElementById("historyList");
-      const item = document.createElement("div");
-      item.className = "history-item";
-      item.innerHTML = `
+      if (!pendingTx) return;
+      const { target, amt } = pendingTx;
+
+      balance -= amt;
+      if (!hidden) {
+        document.getElementById("balText").textContent = "Balance: ₹" + balance.toLocaleString("en-IN");
+      }
+
+      playTone(780, 0.18);
+
+      const row = document.createElement("div");
+      row.className = "tx-row";
+      row.innerHTML = `
         <div>
-          <div><strong>${recipient}</strong></div>
-          <div class="status-ok">Success (Demo)</div>
+          <div><strong>${target}</strong></div>
+          <div class="tx-ok">Success (Demo)</div>
         </div>
-        <div class="amount-text">₹${amount.toLocaleString("en-IN")}</div>
+        <strong>₹${amt.toLocaleString("en-IN")}</strong>
       `;
-      historyList.prepend(item);
-      this.reset();
-    });
+      document.getElementById("txList").prepend(row);
+      document.getElementById("demoForm").reset();
+      closePinModal();
+    }
   </script>
 </body>
-        </html>
+</html>
