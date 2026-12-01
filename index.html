@@ -134,17 +134,17 @@
     .promo-card { background: #ffffff; border-radius: 14px; padding: 14px; border: 1px solid #e5e7eb; margin-top: 12px; }
 
     /* PAYMENT SUCCESSFUL VIEW */
-    .payment-modal { display: none; position: fixed; inset: 0; background: #eceef4; z-index: 98; overflow-y: auto; padding-bottom: 24px; }
+    .payment-modal { display: none; position: fixed; inset: 0; background: #eceef4; z-index: 98; overflow-y: auto; padding-bottom: 34px; }
     .payment-modal.active { display: block; }
-    .pay-top-banner { background: linear-gradient(180deg, #009e4f 0%, #008240 100%); color: #ffffff; padding: 14px 16px 34px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
-    .pay-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .pay-icon-btn { background: transparent; border: none; color: #ffffff; font-size: 20px; font-weight: 700; cursor: pointer; padding: 4px 8px; }
+    .pay-top-banner { background: linear-gradient(180deg, #009e4f 0%, #008240 100%); color: #ffffff; padding: 12px 16px 34px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .pay-top-bar { display: flex; align-items: center; justify-content: flex-start; margin-bottom: 6px; }
+    .pay-icon-btn { background: transparent; border: none; color: #ffffff; font-size: 22px; font-weight: 700; cursor: pointer; padding: 4px 8px 4px 0; }
     .pay-check-circle { width: 46px; height: 46px; border-radius: 50%; background: #ffffff; color: #008e46; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); transform: scale(0.88); transition: transform 0.28s cubic-bezier(0.2, 1.3, 0.4, 1); }
     .pay-check-circle.pop { transform: scale(1); }
     .pay-check-circle svg { width: 25px; height: 25px; display: block; }
     .pay-status-title { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
     .pay-status-time { font-size: 12px; margin-top: 4px; opacity: 0.96; }
-    .pay-body-card { background: #ffffff; margin: -18px 12px 10px; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06); }
+    .pay-body-card { background: #ffffff; margin: -18px 12px 12px; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06); }
     .pay-paid-to-label { font-size: 11px; font-weight: 700; color: #6b7280; margin-bottom: 8px; }
     .pay-payee-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .pay-payee-left { display: flex; align-items: center; gap: 11px; }
@@ -154,14 +154,19 @@
     .pay-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .pay-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .pay-action-btn { background: #f5f3ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 9px 6px; font-size: 11px; font-weight: 700; color: #5f259f; cursor: pointer; }
-    .pay-promo-card { background: #ffffff; margin: 0 12px 12px; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 12px rgba(17, 24, 39, 0.06); border: 1px solid #e5e7eb; cursor: pointer; }
-    .pay-ad-hero { padding: 14px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .pay-ad-tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); margin-bottom: 5px; }
-    .pay-ad-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
-    .pay-ad-sub { font-size: 11px; opacity: 0.92; margin-top: 3px; }
-    .pay-ad-cta { background: #ffffff; color: #111827; font-size: 11px; font-weight: 800; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
-    .pay-ad-footer { padding: 8px 14px; background: #fafafa; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: #6b7280; }
-    .pay-done-btn { width: calc(100% - 24px); margin: 4px 12px 0; padding: 13px; border: none; border-radius: 12px; background: #5f259f; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; }
+
+    /* LARGER RANDOM AD CARD */
+    .pay-promo-card { background: #ffffff; margin: 0 12px 16px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(17, 24, 39, 0.09); border: 1px solid #e5e7eb; cursor: pointer; }
+    .pay-ad-hero { min-height: 146px; padding: 20px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pay-ad-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); margin-bottom: 8px; letter-spacing: 0.3px; }
+    .pay-ad-title { font-size: 19px; font-weight: 900; line-height: 1.25; }
+    .pay-ad-sub { font-size: 12.5px; opacity: 0.95; margin-top: 6px; line-height: 1.35; }
+    .pay-ad-cta { background: #ffffff; color: #111827; font-size: 12px; font-weight: 800; padding: 9px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); }
+    .pay-ad-footer { padding: 10px 16px; background: #fafafa; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: #6b7280; }
+
+    /* DONE BUTTON PLACED LOWER DOWN */
+    .pay-done-wrap { margin-top: 18px; padding: 0 12px 12px; }
+    .pay-done-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #5f259f; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 14px rgba(95, 37, 159, 0.25); }
 
     /* Bottom Navigation */
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; height: 66px; background: #ffffff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 40; }
@@ -587,8 +592,6 @@
       <div class="pay-top-banner">
         <div class="pay-top-bar">
           <button class="pay-icon-btn" onclick="closePaymentModal()">←</button>
-          <span style="font-size:13px; font-weight:700; opacity:0.95;">Transaction Receipt</span>
-          <button class="pay-icon-btn" onclick="showInfo('PhonePe Help & Support')">?</button>
         </div>
         <div id="payCheckCircle" class="pay-check-circle" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -629,7 +632,7 @@
       <div id="payRandomAdCard" class="pay-promo-card" onclick="handleRandomAdClick()">
         <div id="payAdHero" class="pay-ad-hero" style="background: linear-gradient(135deg, #3b0764 0%, #6d28d9 65%, #9333ea 100%);">
           <div>
-            <span id="payAdTag" class="pay-ad-tag">SHARE.MARKET</span>
+            <span id="payAdTag" class="pay-ad-tag">SHARE.MARKET • A PHONEPE PRODUCT</span>
             <div id="payAdTitle" class="pay-ad-title">FOMO of IPOs? No more.</div>
             <div id="payAdSub" class="pay-ad-sub">Invest in stocks, IPOs &amp; mutual funds easily</div>
           </div>
@@ -640,7 +643,9 @@
           <strong style="color:#5f259f;">SPONSORED</strong>
         </div>
       </div>
-      <button class="pay-done-btn" onclick="closePaymentModal()">DONE</button>
+      <div class="pay-done-wrap">
+        <button class="pay-done-btn" onclick="closePaymentModal()">DONE</button>
+      </div>
     </section>
 
     <!-- BOTTOM NAVIGATION BAR (ONLY CENTER SCAN OPENS CAMERA) -->
@@ -670,6 +675,7 @@
   <script>
     const EXACT_PIN = "258080";
     const DEFAULT_BANK = "Punjab National Bank - 8761";
+    const PAYMENT_SOUND_SRC = "phonepe-success.mp3";
     let pinValue = "";
     let pendingAction = null;
     let pendingData = {};
@@ -678,6 +684,9 @@
     let qrScanInterval = null;
     let selectedSimOperator = "Jio";
     let activeRandomAd = null;
+    let audioCtx = null;
+    const paymentAudio = new Audio(PAYMENT_SOUND_SRC);
+    paymentAudio.preload = "auto";
 
     const RANDOM_PAYMENT_ADS = [
       {
@@ -1050,7 +1059,24 @@
       startPinFlow("pay", { name: qrName, upi: upiId, amount: amount, ...bankInfo });
     }
 
+    function unlockAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx || !(audioCtx instanceof AudioCtx)) {
+          audioCtx = new AudioCtx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
     function startPinFlow(action, data) {
+      unlockAudioContext();
       pendingAction = action;
       pendingData = data;
       pinValue = "";
@@ -1071,6 +1097,7 @@
     }
 
     function pressPin(d) {
+      unlockAudioContext();
       if (pinValue.length < 6) {
         pinValue += d;
         updatePinDots();
@@ -1108,6 +1135,7 @@
     }
 
     function submitPin() {
+      unlockAudioContext();
       if (pinValue !== EXACT_PIN) {
         alert("Invalid UPI PIN");
         clearPin();
@@ -1133,51 +1161,43 @@
       document.getElementById("balanceModal").classList.remove("active");
     }
 
-    function playChime() {
+    function playFallbackChime() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        // PhonePe-style rising 3-note chime (C6 -> G6 -> C7) matching video success tone
-        const notes = [
-          { time: 0.0, freq: 1046.5, dur: 0.14, peak: 0.2 },
-          { time: 0.11, freq: 1567.98, dur: 0.16, peak: 0.22 },
-          { time: 0.23, freq: 2093.0, dur: 0.45, peak: 0.24 }
+        const ctx = unlockAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.01;
+        const tones = [
+          { start: 0.0, freq: 880, endFreq: 880, dur: 0.14, gain: 0.24 },
+          { start: 0.085, freq: 1318.5, endFreq: 1318.5, dur: 0.46, gain: 0.28 }
         ];
-
-        notes.forEach((n) => {
+        tones.forEach((t) => {
           const osc = ctx.createOscillator();
-          const overtone = ctx.createOscillator();
-          const gain = ctx.createGain();
-          const overGain = ctx.createGain();
-          const start = now + n.time;
-
+          const gainNode = ctx.createGain();
+          const t0 = now + t.start;
           osc.type = "sine";
-          osc.frequency.setValueAtTime(n.freq, start);
-
-          overtone.type = "triangle";
-          overtone.frequency.setValueAtTime(n.freq * 1.5, start);
-
-          gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.linearRampToValueAtTime(n.peak, start + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
-
-          overGain.gain.setValueAtTime(0.0001, start);
-          overGain.gain.linearRampToValueAtTime(n.peak * 0.18, start + 0.012);
-          overGain.gain.exponentialRampToValueAtTime(0.0001, start + n.dur * 0.75);
-
-          osc.connect(gain);
-          overtone.connect(overGain);
-          gain.connect(ctx.destination);
-          overGain.connect(ctx.destination);
-
-          osc.start(start);
-          overtone.start(start);
-          osc.stop(start + n.dur + 0.02);
-          overtone.stop(start + n.dur + 0.02);
+          osc.frequency.setValueAtTime(t.freq, t0);
+          osc.frequency.exponentialRampToValueAtTime(t.endFreq, t0 + t.dur);
+          gainNode.gain.setValueAtTime(0.0001, t0);
+          gainNode.gain.linearRampToValueAtTime(t.gain, t0 + 0.008);
+          gainNode.gain.exponentialRampToValueAtTime(0.0001, t0 + t.dur);
+          osc.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + t.dur + 0.03);
         });
       } catch (_) {}
+    }
+
+    function playChime() {
+      try {
+        paymentAudio.currentTime = 0;
+        const p = paymentAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => playFallbackChime());
+        }
+      } catch (_) {
+        playFallbackChime();
+      }
     }
 
     function applyRandomPaymentAd() {
