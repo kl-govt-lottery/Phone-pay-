@@ -17,926 +17,143 @@
       --pp-muted: #6b7280;
       --pp-border: #e5e7eb;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: #e5e7eb;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: var(--pp-bg);
-      position: relative;
-      padding-bottom: 76px;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #e5e7eb; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--pp-bg); position: relative; padding-bottom: 76px; overflow-x: hidden; }
 
     /* Header */
-    .top-header {
-      background: var(--pp-purple);
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--pp-purple);
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .header-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .header-sub {
-      font-size: 11px;
-      opacity: 0.9;
-    }
-
-    .header-icons {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 18px;
-    }
+    .top-header { background: var(--pp-purple); color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .avatar-circle { width: 38px; height: 38px; border-radius: 50%; background: #ffffff; color: var(--pp-purple); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .header-title { font-size: 14px; font-weight: 700; }
+    .header-sub { font-size: 11px; opacity: 0.9; }
+    .header-icons { display: flex; align-items: center; gap: 12px; font-size: 18px; }
 
     /* Screens */
-    .screen {
-      display: none;
-      padding: 10px;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    .gold-banner {
-      background: linear-gradient(90deg, #2b1055 0%, #4c1d95 60%, #78350f 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .gold-badge {
-      background: #fbbf24;
-      color: #111827;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    .gold-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .gold-sub {
-      font-size: 10px;
-      opacity: 0.88;
-      margin-top: 2px;
-    }
-
-    .gold-btn {
-      background: #fbbf24;
-      color: #111827;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .card {
-      background: var(--pp-card);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      border: 1px solid var(--pp-border);
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--pp-text);
-      margin-bottom: 12px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px 6px;
-      text-align: center;
-    }
-
-    .tile-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .tile-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--pp-purple-light);
-      color: var(--pp-purple);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .tile-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--pp-text);
-      line-height: 1.25;
-    }
-
-    .mini-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .mini-pill {
-      background: #f8fafc;
-      border: 1px solid var(--pp-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pp-text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .account-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--pp-border);
-    }
-
-    .account-row:last-child {
-      border-bottom: none;
-    }
-
-    .account-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .account-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--pp-purple-light);
-      color: var(--pp-purple);
-      font-weight: 800;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-purple {
-      background: var(--pp-purple);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .screen { display: none; padding: 10px; }
+    .screen.active { display: block; }
+    .gold-banner { background: linear-gradient(90deg, #2b1055 0%, #4c1d95 60%, #78350f 100%); color: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gold-badge { background: #fbbf24; color: #111827; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; display: inline-block; margin-bottom: 4px; }
+    .gold-title { font-size: 13px; font-weight: 700; }
+    .gold-sub { font-size: 10px; opacity: 0.88; margin-top: 2px; }
+    .gold-btn { background: #fbbf24; color: #111827; border: none; border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .card { background: var(--pp-card); border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1px solid var(--pp-border); }
+    .section-title { font-size: 14px; font-weight: 800; color: var(--pp-text); margin-bottom: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; text-align: center; }
+    .tile-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .tile-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--pp-purple-light); color: var(--pp-purple); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; }
+    .tile-label { font-size: 11px; font-weight: 600; color: var(--pp-text); line-height: 1.25; }
+    .mini-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    .mini-pill { background: #f8fafc; border: 1px solid var(--pp-border); border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 700; color: var(--pp-text); display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .account-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--pp-border); }
+    .account-row:last-child { border-bottom: none; }
+    .account-left { display: flex; align-items: center; gap: 10px; }
+    .account-badge { width: 40px; height: 40px; border-radius: 10px; background: var(--pp-purple-light); color: var(--pp-purple); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+    .btn-purple { background: var(--pp-purple); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
     /* FULL-SCREEN CAMERA SCANNER WITH CENTER 4-CORNER LIGHT */
-    .camera-fullscreen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      background: #000000;
-      color: #ffffff;
-      z-index: 90;
-      overflow: hidden;
-    }
-
-    .camera-fullscreen.active {
-      display: block;
-    }
-
-    .camera-live-area {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      background: #05070c;
-      overflow: hidden;
-    }
-
-    video#qrVideo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .camera-hud-top {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
-    }
-
-    .camera-reticle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 4;
-      width: 228px;
-      height: 228px;
-      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.36);
-      pointer-events: none;
-    }
-
-    .corner-light {
-      position: absolute;
-      width: 32px;
-      height: 32px;
-      border-color: #e9d5ff;
-      border-style: solid;
-      filter: drop-shadow(0 0 8px #c084fc) drop-shadow(0 0 14px #a855f7);
-    }
-
-    .corner-light.tl {
-      top: 0;
-      left: 0;
-      border-width: 4px 0 0 4px;
-      border-top-left-radius: 14px;
-    }
-
-    .corner-light.tr {
-      top: 0;
-      right: 0;
-      border-width: 4px 4px 0 0;
-      border-top-right-radius: 14px;
-    }
-
-    .corner-light.bl {
-      bottom: 0;
-      left: 0;
-      border-width: 0 0 4px 4px;
-      border-bottom-left-radius: 14px;
-    }
-
-    .corner-light.br {
-      bottom: 0;
-      right: 0;
-      border-width: 0 4px 4px 0;
-      border-bottom-right-radius: 14px;
-    }
-
-    .scan-continue-wrap {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 52px;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .scan-gallery-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      border-radius: 14px;
-      background: rgba(17, 24, 39, 0.78);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .scan-green-continue-btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 140, 69, 0.45);
-    }
+    .camera-fullscreen { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #000000; color: #ffffff; z-index: 90; overflow: hidden; }
+    .camera-fullscreen.active { display: block; }
+    .camera-live-area { position: relative; width: 100%; height: 100vh; background: #05070c; overflow: hidden; }
+    video#qrVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .camera-hud-top { position: relative; z-index: 5; width: 100%; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent); }
+    .camera-reticle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 4; width: 228px; height: 228px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.36); pointer-events: none; }
+    .corner-light { position: absolute; width: 32px; height: 32px; border-color: #e9d5ff; border-style: solid; filter: drop-shadow(0 0 8px #c084fc) drop-shadow(0 0 14px #a855f7); }
+    .corner-light.tl { top: 0; left: 0; border-width: 4px 0 0 4px; border-top-left-radius: 14px; }
+    .corner-light.tr { top: 0; right: 0; border-width: 4px 4px 0 0; border-top-right-radius: 14px; }
+    .corner-light.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 14px; }
+    .corner-light.br { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 14px; }
+    .scan-continue-wrap { position: absolute; left: 18px; right: 18px; bottom: 52px; z-index: 6; display: flex; flex-direction: column; gap: 10px; }
+    .scan-gallery-btn { width: 100%; padding: 12px 16px; border: 1.5px solid rgba(255, 255, 255, 0.45); border-radius: 14px; background: rgba(17, 24, 39, 0.78); color: #ffffff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .scan-green-continue-btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; background: linear-gradient(135deg, #00b85c 0%, #008c45 100%); color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(0, 140, 69, 0.45); }
 
     /* PHONEPE GREEN VIEW AMOUNT & PAYMENT PAGE */
-    .green-pay-page {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      background: #f3f4f8;
-      z-index: 94;
-      overflow-y: auto;
-      padding-bottom: 36px;
-    }
+    .green-pay-page { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #f3f4f8; z-index: 94; overflow-y: auto; padding-bottom: 36px; }
+    .green-pay-page.active { display: block; }
+    .green-hero-header { background: linear-gradient(135deg, #00b85c 0%, #008c45 100%); color: #ffffff; padding: 20px 16px 26px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+    .green-top-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .green-back-btn { background: rgba(255, 255, 255, 0.2); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .green-merchant-box { display: flex; align-items: center; gap: 12px; }
+    .green-merchant-avatar { width: 46px; height: 46px; border-radius: 50%; background: #ffffff; color: var(--pp-green-dark); font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .green-form-card { background: #ffffff; margin: -12px 14px 14px; border-radius: 18px; padding: 16px; border: 1px solid #e5e7eb; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08); }
+    .green-label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+    .green-input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #d1d5db; background: #f9fafb; color: #111827; font-size: 14px; font-weight: 600; outline: none; }
+    .green-input:focus { border-color: var(--pp-green); background: #ffffff; }
+    .green-amount-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #00b85c; background: #ecfdf5; color: #065f46; font-size: 22px; font-weight: 900; outline: none; }
+    .green-bank-strip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #14532d; }
+    .green-pay-action-wrap { margin: 22px 14px 0; }
+    .green-pay-btn { width: 100%; padding: 14px 16px; border: none; border-radius: 14px; background: linear-gradient(135deg, #00b85c 0%, #008c45 100%); color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(0, 140, 69, 0.35); }
 
-    .green-pay-page.active {
-      display: block;
-    }
-
-    .green-hero-header {
-      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
-      color: #ffffff;
-      padding: 20px 16px 26px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-    }
-
-    .green-top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .green-back-btn {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .green-merchant-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .green-merchant-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--pp-green-dark);
-      font-size: 16px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .green-form-card {
-      background: #ffffff;
-      margin: -12px 14px 14px;
-      border-radius: 18px;
-      padding: 16px;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
-    }
-
-    .green-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .green-input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1.5px solid #d1d5db;
-      background: #f9fafb;
-      color: #111827;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .green-input:focus {
-      border-color: var(--pp-green);
-      background: #ffffff;
-    }
-
-    .green-amount-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #00b85c;
-      background: #ecfdf5;
-      color: #065f46;
-      font-size: 22px;
-      font-weight: 900;
-      outline: none;
-    }
-
-    .green-bank-strip {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #14532d;
-    }
-
-    .green-pay-action-wrap {
-      margin: 22px 14px 0;
-    }
-
-    .green-pay-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0, 140, 69, 0.35);
-    }
+    /* MOBILE NUMBER & RECHARGE OVERLAY PAGES */
+    .feature-page { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #f3f4f8; z-index: 93; overflow-y: auto; padding-bottom: 36px; }
+    .feature-page.active { display: block; }
+    .purple-hero-header { background: linear-gradient(135deg, #5f259f 0%, #3b1466 100%); color: #ffffff; padding: 18px 16px 24px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+    .detected-name-badge { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: #f3ebff; border: 1px solid #d8b4fe; color: #3b1466; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+    .sim-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .sim-tab-btn { padding: 9px 6px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #ffffff; color: #111827; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .sim-tab-btn.active { background: var(--pp-purple); color: #ffffff; border-color: var(--pp-purple); }
+    .plan-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 13px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: border-color 0.15s ease; }
+    .plan-card:hover { border-color: var(--pp-purple); }
+    .plan-top { display: flex; justify-content: space-between; align-items: center; }
+    .plan-price { font-size: 18px; font-weight: 900; color: #111827; }
+    .plan-sim-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--pp-purple-light); color: var(--pp-purple); }
+    .plan-meta { font-size: 12px; font-weight: 700; color: #374151; }
+    .plan-desc { font-size: 11px; color: #6b7280; line-height: 1.35; }
 
     /* WHITE UPI PIN MODAL */
-    .pin-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      color: #111827;
-      z-index: 100;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px 18px;
-    }
-
-    .pin-modal.active {
-      display: flex;
-    }
-
-    .pin-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 14px;
-    }
-
-    .pin-bank-card {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .pin-display-area {
-      text-align: center;
-      margin: 22px 0;
-    }
-
-    .pin-action-desc {
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 16px;
-    }
-
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .pin-dot {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 2px solid #9ca3af;
-      background: #ffffff;
-    }
-
-    .pin-dot.filled {
-      background: var(--pp-purple);
-      border-color: var(--pp-purple);
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 320px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .key-btn {
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      border-radius: 50%;
-      width: 64px;
-      height: 64px;
-      margin: 0 auto;
-      font-size: 21px;
-      font-weight: 700;
-      color: #111827;
-      cursor: pointer;
-    }
+    .pin-modal { display: none; position: fixed; inset: 0; background: #ffffff; color: #111827; z-index: 100; flex-direction: column; justify-content: space-between; padding: 20px 18px; }
+    .pin-modal.active { display: flex; }
+    .pin-top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 14px; }
+    .pin-bank-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; margin-top: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .pin-display-area { text-align: center; margin: 22px 0; }
+    .pin-action-desc { font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 16px; }
+    .pin-dots { display: flex; justify-content: center; gap: 14px; }
+    .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #9ca3af; background: #ffffff; }
+    .pin-dot.filled { background: var(--pp-purple); border-color: var(--pp-purple); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 320px; margin: 0 auto; width: 100%; }
+    .key-btn { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 50%; width: 64px; height: 64px; margin: 0 auto; font-size: 21px; font-weight: 700; color: #111827; cursor: pointer; }
 
     /* 2-SECOND ROUND CIRCLE SPINNER OVERLAY */
-    .loader-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.96);
-      z-index: 110;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #111827;
-      gap: 14px;
-    }
-
-    .loader-overlay.active {
-      display: flex;
-    }
-
-    .round-spinner {
-      width: 64px;
-      height: 64px;
-      border: 5px solid #e5e7eb;
-      border-top: 5px solid var(--pp-green);
-      border-right: 5px solid var(--pp-purple);
-      border-radius: 50%;
-      animation: spinCircle 0.75s linear infinite;
-    }
-
-    @keyframes spinCircle {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+    .loader-overlay { display: none; position: fixed; inset: 0; background: rgba(255, 255, 255, 0.96); z-index: 110; flex-direction: column; align-items: center; justify-content: center; color: #111827; gap: 14px; }
+    .loader-overlay.active { display: flex; }
+    .round-spinner { width: 64px; height: 64px; border: 5px solid #e5e7eb; border-top: 5px solid var(--pp-green); border-right: 5px solid var(--pp-purple); border-radius: 50%; animation: spinCircle 0.75s linear infinite; }
+    @keyframes spinCircle { to { transform: rotate(360deg); } }
 
     /* BALANCE CHECK SUCCESSFUL VIEW */
-    .balance-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #f3f4f8;
-      z-index: 95;
-      padding: 16px;
-      overflow-y: auto;
-    }
+    .balance-modal { display: none; position: fixed; inset: 0; background: #f3f4f8; z-index: 95; padding: 16px; overflow-y: auto; }
+    .balance-modal.active { display: block; }
+    .bal-success-card { background: #ffffff; border-radius: 16px; padding: 22px 18px; text-align: center; border: 1px solid #e5e7eb; margin-top: 12px; }
+    .bal-check-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--pp-green); color: #ffffff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+    .bal-amount { font-size: 32px; font-weight: 900; color: #111827; margin-top: 4px; }
+    .promo-card { background: #ffffff; border-radius: 14px; padding: 14px; border: 1px solid #e5e7eb; margin-top: 12px; }
 
-    .balance-modal.active {
-      display: block;
-    }
-
-    .bal-success-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 22px 18px;
-      text-align: center;
-      border: 1px solid #e5e7eb;
-      margin-top: 12px;
-    }
-
-    .bal-check-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--pp-green);
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-    }
-
-    .bal-amount {
-      font-size: 32px;
-      font-weight: 900;
-      color: #111827;
-      margin-top: 4px;
-    }
-
-    .promo-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid #e5e7eb;
-      margin-top: 12px;
-    }
-
-    /* PAYMENT SUCCESSFUL VIEW (MATCHING REFERENCE SCREENSHOT LAYOUT) */
-    .payment-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #eceef4;
-      z-index: 98;
-      overflow-y: auto;
-      padding-bottom: 24px;
-    }
-
-    .payment-modal.active {
-      display: block;
-    }
-
-    .pay-top-banner {
-      background: linear-gradient(180deg, #00b259 0%, #00944a 100%);
-      color: #ffffff;
-      padding: 14px 16px 32px;
-      text-align: center;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-    }
-
-    .pay-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .pay-icon-btn {
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-
-    .pay-check-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #009e4f;
-      font-size: 22px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-    }
-
-    .pay-status-title {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .pay-status-time {
-      font-size: 12px;
-      margin-top: 4px;
-      opacity: 0.95;
-    }
-
-    .pay-body-card {
-      background: #ffffff;
-      margin: -18px 12px 10px;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
-    }
-
-    .pay-paid-to-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-
-    .pay-payee-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .pay-payee-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .pay-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #5f259f;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .pay-amount-right {
-      font-size: 20px;
-      font-weight: 800;
-      color: #111827;
-      white-space: nowrap;
-    }
-
-    .pay-meta-box {
-      border-top: 1px solid #f1f5f9;
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12px;
-      color: #374151;
-    }
-
-    .pay-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pay-actions-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pay-action-btn {
-      background: #f5f3ff;
-      border: 1px solid #e9d5ff;
-      border-radius: 10px;
-      padding: 9px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #5f259f;
-      cursor: pointer;
-    }
-
-    .pay-promo-card {
-      background: #ffffff;
-      margin: 0 12px 12px;
-      border-radius: 14px;
-      padding: 13px 14px;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pay-done-btn {
-      width: calc(100% - 24px);
-      margin: 4px 12px 0;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: #5f259f;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    /* PAYMENT SUCCESSFUL VIEW */
+    .payment-modal { display: none; position: fixed; inset: 0; background: #eceef4; z-index: 98; overflow-y: auto; padding-bottom: 24px; }
+    .payment-modal.active { display: block; }
+    .pay-top-banner { background: linear-gradient(180deg, #00b259 0%, #00944a 100%); color: #ffffff; padding: 14px 16px 32px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .pay-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .pay-icon-btn { background: transparent; border: none; color: #ffffff; font-size: 20px; font-weight: 700; cursor: pointer; padding: 4px 8px; }
+    .pay-check-circle { width: 42px; height: 42px; border-radius: 50%; background: #ffffff; color: #009e4f; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14); }
+    .pay-status-title { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
+    .pay-status-time { font-size: 12px; margin-top: 4px; opacity: 0.95; }
+    .pay-body-card { background: #ffffff; margin: -18px 12px 10px; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06); }
+    .pay-paid-to-label { font-size: 11px; font-weight: 700; color: #6b7280; margin-bottom: 8px; }
+    .pay-payee-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .pay-payee-left { display: flex; align-items: center; gap: 11px; }
+    .pay-avatar { width: 42px; height: 42px; border-radius: 50%; background: #5f259f; color: #ffffff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pay-amount-right { font-size: 20px; font-weight: 800; color: #111827; white-space: nowrap; }
+    .pay-meta-box { border-top: 1px solid #f1f5f9; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #374151; }
+    .pay-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pay-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .pay-action-btn { background: #f5f3ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 9px 6px; font-size: 11px; font-weight: 700; color: #5f259f; cursor: pointer; }
+    .pay-promo-card { background: #ffffff; margin: 0 12px 12px; border-radius: 14px; padding: 13px 14px; box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04); display: flex; align-items: center; justify-content: space-between; }
+    .pay-done-btn { width: calc(100% - 24px); margin: 4px 12px 0; padding: 13px; border: none; border-radius: 12px; background: #5f259f; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; }
 
     /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      height: 66px;
-      background: #ffffff;
-      border-top: 1px solid #e5e7eb;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      z-index: 40;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--pp-muted);
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--pp-purple);
-      font-weight: 700;
-    }
-
-    .scan-center-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--pp-purple);
-      color: #ffffff;
-      border: 4px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(95, 37, 159, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      margin: -18px auto 0;
-      cursor: pointer;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; height: 66px; background: #ffffff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 40; }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; color: var(--pp-muted); cursor: pointer; }
+    .nav-btn.active { color: var(--pp-purple); font-weight: 700; }
+    .scan-center-btn { width: 52px; height: 52px; border-radius: 50%; background: var(--pp-purple); color: #ffffff; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(95, 37, 159, 0.35); display: flex; align-items: center; justify-content: center; font-size: 21px; margin: -18px auto 0; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -970,7 +187,7 @@
       <section class="card">
         <div class="section-title">Money Transfers</div>
         <div class="grid-4">
-          <button class="tile-btn" onclick="showInfo('To Mobile Number')">
+          <button class="tile-btn" onclick="openMobilePayScreen()">
             <div class="tile-icon">📱</div>
             <div class="tile-label">To Mobile Number</div>
           </button>
@@ -1002,7 +219,7 @@
       <section class="card">
         <div class="section-title">Recharge &amp; Bills</div>
         <div class="grid-4">
-          <button class="tile-btn" onclick="showInfo('Mobile Recharge')">
+          <button class="tile-btn" onclick="openRechargeScreen()">
             <div class="tile-icon">📶</div>
             <div class="tile-label">Mobile Recharge</div>
           </button>
@@ -1105,6 +322,120 @@
       </div>
     </main>
 
+    <!-- TO MOBILE NUMBER PAYMENT PAGE -->
+    <section id="mobilePayPage" class="feature-page">
+      <div class="purple-hero-header">
+        <div class="green-top-nav">
+          <button class="green-back-btn" onclick="closeMobilePayScreen()">← Back</button>
+          <strong style="font-size:15px;">To Mobile Number</strong>
+          <span style="font-size:11px; opacity:0.85;">UPI</span>
+        </div>
+        <div class="green-merchant-box">
+          <div id="mobileAvatar" class="green-merchant-avatar" style="color:var(--pp-purple);">MK</div>
+          <div>
+            <div id="mobileHeaderName" style="font-size:17px; font-weight:800;">Enter Mobile Number</div>
+            <div id="mobileHeaderSub" style="font-size:12px; opacity:0.9;">Number likhte hi naam dikhega</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="green-form-card">
+        <div style="margin-bottom:12px;">
+          <label class="green-label" for="mobileNumberInput">Mobile Number</label>
+          <input
+            id="mobileNumberInput"
+            class="green-input"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="10-digit mobile number likhein"
+            oninput="handleMobileNumberInput()"
+          />
+          <div id="mobileDetectedBar" class="detected-name-badge">
+            <span>Contact Name: <strong id="mobileDetectedName">-</strong></span>
+            <span id="mobileUpiPreview" style="font-size:11px; color:var(--pp-purple);"></span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="green-label" for="mobileReceiverNameInput">Receiver Name (Auto / Editable)</label>
+          <input
+            id="mobileReceiverNameInput"
+            class="green-input"
+            type="text"
+            placeholder="Number likhne par naam apne aap aayega"
+            oninput="syncMobilePreviewFromInputs()"
+          />
+        </div>
+
+        <div>
+          <label class="green-label" for="mobileAmountInput">Enter Amount (₹)</label>
+          <input
+            id="mobileAmountInput"
+            class="green-amount-input"
+            type="number"
+            inputmode="numeric"
+            placeholder="₹ 0"
+          />
+        </div>
+
+        <div class="green-bank-strip">
+          <span>Debit from: Punjab National Bank - 8761</span>
+          <span>UPI</span>
+        </div>
+      </div>
+
+      <div class="green-pay-action-wrap">
+        <button class="green-pay-btn" onclick="submitMobilePayment()">Pay Now</button>
+      </div>
+    </section>
+
+    <!-- MOBILE RECHARGE PAGE (ALL SIM OPERATORS & PLANS) -->
+    <section id="rechargePage" class="feature-page">
+      <div class="purple-hero-header">
+        <div class="green-top-nav">
+          <button class="green-back-btn" onclick="closeRechargeScreen()">← Back</button>
+          <strong style="font-size:15px;">Mobile Recharge</strong>
+          <span style="font-size:11px; opacity:0.85;">All SIMs</span>
+        </div>
+        <div style="font-size:12px; opacity:0.92;">
+          Apna mobile number aur SIM (Jio, Airtel, Vi, BSNL) chunein aur plan par tap karein.
+        </div>
+      </div>
+
+      <div class="green-form-card">
+        <div style="margin-bottom:12px;">
+          <label class="green-label" for="rechargeMobileInput">Mobile Number</label>
+          <input
+            id="rechargeMobileInput"
+            class="green-input"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="10-digit mobile number likhein"
+            oninput="handleRechargeNumberInput()"
+          />
+          <div class="detected-name-badge">
+            <span>Subscriber: <strong id="rechargeSubscriberName">-</strong></span>
+            <span id="rechargeActiveSimBadge" style="font-size:11px; color:var(--pp-purple);">Jio</span>
+          </div>
+        </div>
+
+        <div class="green-label" style="margin-top:10px;">Select SIM Operator</div>
+        <div class="sim-tabs" id="simTabs">
+          <button class="sim-tab-btn active" data-sim="Jio" onclick="selectSimOperator('Jio')">Jio</button>
+          <button class="sim-tab-btn" data-sim="Airtel" onclick="selectSimOperator('Airtel')">Airtel</button>
+          <button class="sim-tab-btn" data-sim="Vi" onclick="selectSimOperator('Vi')">Vi</button>
+          <button class="sim-tab-btn" data-sim="BSNL" onclick="selectSimOperator('BSNL')">BSNL</button>
+        </div>
+      </div>
+
+      <div style="padding: 0 14px;">
+        <div class="section-title" id="rechargePlansHeading">Jio Recharge Plans</div>
+        <div id="rechargePlansList"></div>
+      </div>
+    </section>
+
     <!-- FULL-SCREEN CAMERA SCANNER (CENTER 4-CORNER LIGHT + GALLERY OPTION) -->
     <section id="cameraFullscreen" class="camera-fullscreen">
       <div class="camera-live-area">
@@ -1113,22 +444,13 @@
           <strong style="font-size:15px;">Scan QR Code</strong>
           <button class="btn-purple" style="padding:6px 12px;" onclick="closeScanCamera()">Close</button>
         </div>
-
         <div class="camera-reticle" aria-hidden="true">
           <span class="corner-light tl"></span>
           <span class="corner-light tr"></span>
           <span class="corner-light bl"></span>
           <span class="corner-light br"></span>
         </div>
-
-        <input
-          id="galleryPhotoInput"
-          type="file"
-          accept="image/*"
-          style="display:none;"
-          onchange="handleGalleryPhoto(event)"
-        />
-
+        <input id="galleryPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handleGalleryPhoto(event)" />
         <div class="scan-continue-wrap">
           <button class="scan-gallery-btn" onclick="document.getElementById('galleryPhotoInput').click()">
             🖼️ Select from Gallery
@@ -1148,7 +470,6 @@
           <strong style="font-size:15px;">PhonePe UPI Payment</strong>
           <button class="green-back-btn" onclick="closeGreenPayScreen()">Close</button>
         </div>
-
         <div class="green-merchant-box">
           <div id="greenAvatar" class="green-merchant-avatar">SK</div>
           <div>
@@ -1161,38 +482,16 @@
       <div class="green-form-card">
         <div style="margin-bottom:12px;">
           <label class="green-label" for="qrNameInput">Paying To (Name)</label>
-          <input
-            id="qrNameInput"
-            class="green-input"
-            type="text"
-            value="Sailendra Kumar"
-            placeholder="Enter name (e.g. Sailendra Kumar)"
-            oninput="syncGreenMerchantPreview()"
-          />
+          <input id="qrNameInput" class="green-input" type="text" value="Sailendra Kumar" placeholder="Enter name (e.g. Sailendra Kumar)" oninput="syncGreenMerchantPreview()" />
         </div>
-
         <div style="margin-bottom:12px;">
           <label class="green-label" for="qrUpiInput">UPI ID</label>
-          <input
-            id="qrUpiInput"
-            class="green-input"
-            type="text"
-            placeholder="Enter UPI ID (optional)"
-            oninput="syncGreenMerchantPreview()"
-          />
+          <input id="qrUpiInput" class="green-input" type="text" placeholder="Enter UPI ID (optional)" oninput="syncGreenMerchantPreview()" />
         </div>
-
         <div>
           <label class="green-label" for="qrAmountInput">Enter Amount (₹)</label>
-          <input
-            id="qrAmountInput"
-            class="green-amount-input"
-            type="number"
-            inputmode="numeric"
-            placeholder="₹ 0"
-          />
+          <input id="qrAmountInput" class="green-amount-input" type="number" inputmode="numeric" placeholder="₹ 0" />
         </div>
-
         <div class="green-bank-strip">
           <span>Debit from: Punjab National Bank - 8761</span>
           <span>UPI</span>
@@ -1200,9 +499,7 @@
       </div>
 
       <div class="green-pay-action-wrap">
-        <button class="green-pay-btn" onclick="submitGreenPayment()">
-          Pay Now
-        </button>
+        <button class="green-pay-btn" onclick="submitGreenPayment()">Pay Now</button>
       </div>
     </section>
 
@@ -1262,7 +559,6 @@
         <strong style="font-size:16px;">Balance check successful</strong>
         <button class="btn-purple" onclick="closeBalanceModal()">Done</button>
       </div>
-
       <div class="bal-success-card">
         <div class="bal-check-icon">✓</div>
         <div style="font-size:15px; font-weight:800; color:#111827;">Balance check successful</div>
@@ -1272,7 +568,6 @@
         <div style="font-size:11px; font-weight:700; color:var(--pp-muted); margin-top:16px;">Available Balance</div>
         <div id="balAmountText" class="bal-amount">₹13.79</div>
       </div>
-
       <div class="promo-card">
         <div style="font-size:10px; font-weight:800; color:var(--pp-purple);">PRESENTING</div>
         <div style="font-size:15px; font-weight:800; margin-top:2px;">PhonePe Invest</div>
@@ -1290,7 +585,6 @@
           <span style="font-size:13px; font-weight:700; opacity:0.95;">Transaction Receipt</span>
           <button class="pay-icon-btn" onclick="showInfo('PhonePe Help & Support')">?</button>
         </div>
-
         <div class="pay-check-circle">✓</div>
         <div class="pay-status-title">Payment Successful</div>
         <div id="payDateTime" class="pay-status-time"></div>
@@ -1298,7 +592,6 @@
 
       <div class="pay-body-card">
         <div class="pay-paid-to-label">Paid to</div>
-
         <div class="pay-payee-row">
           <div class="pay-payee-left">
             <div id="payAvatar" class="pay-avatar">SK</div>
@@ -1309,7 +602,6 @@
           </div>
           <div id="payAmountBox" class="pay-amount-right">₹0</div>
         </div>
-
         <div class="pay-meta-box">
           <div class="pay-meta-row">
             <span style="color:#6b7280;">Debited from</span>
@@ -1320,7 +612,6 @@
             <span id="payUtrText" style="font-weight:700; color:#111827;"></span>
           </div>
         </div>
-
         <div class="pay-actions-row">
           <button class="pay-action-btn" onclick="showInfo('Split Expense')">Split Expense</button>
           <button class="pay-action-btn" onclick="showPayDetails()">View Details</button>
@@ -1336,9 +627,7 @@
         <span style="font-size:16px; color:#5f259f; font-weight:800;">›</span>
       </div>
 
-      <button class="pay-done-btn" onclick="closePaymentModal()">
-        DONE
-      </button>
+      <button class="pay-done-btn" onclick="closePaymentModal()">DONE</button>
     </section>
 
     <!-- BOTTOM NAVIGATION BAR (ONLY CENTER SCAN OPENS CAMERA) -->
@@ -1373,6 +662,41 @@
     let lastReceipt = null;
     let videoStream = null;
     let qrScanInterval = null;
+    let selectedSimOperator = "Jio";
+
+    const SAMPLE_CONTACTS = {
+      "9876543210": "Rajesh Kumar",
+      "9123456789": "Pankaj Kumar",
+      "9988776655": "Prahlad Kumar",
+      "9112233445": "Sailendra Kumar"
+    };
+
+    const RECHARGE_PLANS = {
+      Jio: [
+        { amount: 249, validity: "28 Days", data: "1 GB/day", desc: "Unlimited Voice Calls + 100 SMS/day + JioTV, JioCinema" },
+        { amount: 299, validity: "28 Days", data: "1.5 GB/day", desc: "Unlimited Voice Calls + 100 SMS/day + Unlimited 5G (eligible plans)" },
+        { amount: 666, validity: "84 Days", data: "1.5 GB/day", desc: "Unlimited Voice Calls + 100 SMS/day + Jio apps access" },
+        { amount: 899, validity: "90 Days", data: "2 GB/day + 20GB", desc: "Unlimited Voice Calls + 100 SMS/day + True 5G benefits" }
+      ],
+      Airtel: [
+        { amount: 265, validity: "28 Days", data: "1 GB/day", desc: "Unlimited Calls + 100 SMS/day + Wynk / Hellotunes" },
+        { amount: 359, validity: "28 Days", data: "2 GB/day", desc: "Unlimited Calls + 100 SMS/day + Airtel Xstream Play" },
+        { amount: 719, validity: "84 Days", data: "1.5 GB/day", desc: "Unlimited Calls + 100 SMS/day + Apollo 24|7 & Rewards" },
+        { amount: 839, validity: "84 Days", data: "2 GB/day", desc: "Unlimited Calls + 100 SMS/day + Unlimited 5G data" }
+      ],
+      Vi: [
+        { amount: 239, validity: "24 Days", data: "1 GB/day", desc: "Unlimited Calls + 100 SMS/day + Vi Movies & TV" },
+        { amount: 299, validity: "28 Days", data: "1.5 GB/day", desc: "Unlimited Calls + Binge All Night + Weekend Data Rollover" },
+        { amount: 719, validity: "84 Days", data: "1.5 GB/day", desc: "Unlimited Calls + 100 SMS/day + Data Delights" },
+        { amount: 859, validity: "84 Days", data: "2 GB/day", desc: "Unlimited Calls + Binge All Night + Weekend Data Rollover" }
+      ],
+      BSNL: [
+        { amount: 147, validity: "30 Days", data: "10 GB total", desc: "Unlimited Voice Calls + BSNL Tunes" },
+        { amount: 199, validity: "30 Days", data: "2 GB/day", desc: "Unlimited Voice Calls + 100 SMS/day + Free PRBT" },
+        { amount: 397, validity: "150 Days", data: "2 GB/day (30 days)", desc: "Unlimited Calls + 100 SMS/day for first 30 days, validity 150 days" },
+        { amount: 797, validity: "300 Days", data: "2 GB/day (60 days)", desc: "Long validity pack with voice & data benefits" }
+      ]
+    };
 
     function getInitials(nameText) {
       return (
@@ -1391,6 +715,137 @@
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "");
       return (slug || "merchant") + "@upi";
+    }
+
+    function generateNameForNumber(digits) {
+      if (SAMPLE_CONTACTS[digits]) return SAMPLE_CONTACTS[digits];
+      if (!digits) return "";
+      const names = ["Rajesh Kumar", "Pankaj Kumar", "Prahlad Kumar", "Sailendra Kumar", "Vikash Kumar", "Ankit Kumar"];
+      let sum = 0;
+      for (let i = 0; i < digits.length; i++) {
+        sum += digits.charCodeAt(i) * (i + 1);
+      }
+      return names[sum % names.length];
+    }
+
+    function openMobilePayScreen() {
+      document.getElementById("mobilePayPage").classList.add("active");
+      setTimeout(() => {
+        document.getElementById("mobileNumberInput").focus();
+      }, 100);
+    }
+
+    function closeMobilePayScreen() {
+      document.getElementById("mobilePayPage").classList.remove("active");
+    }
+
+    function handleMobileNumberInput() {
+      const raw = document.getElementById("mobileNumberInput").value.replace(/\D/g, "").slice(0, 10);
+      document.getElementById("mobileNumberInput").value = raw;
+
+      const nameInput = document.getElementById("mobileReceiverNameInput");
+      if (raw.length >= 4) {
+        const autoName = generateNameForNumber(raw);
+        nameInput.value = autoName;
+        document.getElementById("mobileDetectedName").textContent = autoName;
+        document.getElementById("mobileUpiPreview").textContent = raw + "@ybl";
+      } else if (raw.length > 0) {
+        nameInput.value = "";
+        document.getElementById("mobileDetectedName").textContent = "10 digit poore karein...";
+        document.getElementById("mobileUpiPreview").textContent = "";
+      } else {
+        nameInput.value = "";
+        document.getElementById("mobileDetectedName").textContent = "-";
+        document.getElementById("mobileUpiPreview").textContent = "";
+      }
+      syncMobilePreviewFromInputs();
+    }
+
+    function syncMobilePreviewFromInputs() {
+      const num = document.getElementById("mobileNumberInput").value.trim();
+      const nameVal = document.getElementById("mobileReceiverNameInput").value.trim();
+      document.getElementById("mobileDetectedName").textContent = nameVal || "-";
+      document.getElementById("mobileHeaderName").textContent = nameVal || "Enter Mobile Number";
+      document.getElementById("mobileHeaderSub").textContent = num ? "+91 " + num : "Number likhte hi naam dikhega";
+      document.getElementById("mobileAvatar").textContent = getInitials(nameVal || "MN");
+    }
+
+    function submitMobilePayment() {
+      const num = document.getElementById("mobileNumberInput").value.replace(/\D/g, "");
+      if (num.length < 10) {
+        alert("Please enter valid 10-digit mobile number");
+        return;
+      }
+      const receiverName = document.getElementById("mobileReceiverNameInput").value.trim() || generateNameForNumber(num) || ("User " + num.slice(-4));
+      const amount = Number(document.getElementById("mobileAmountInput").value || 0);
+      if (!amount || amount <= 0) {
+        alert("Please enter valid amount");
+        return;
+      }
+      const upiId = num + "@ybl";
+      closeMobilePayScreen();
+      startPinFlow("pay", { name: receiverName, upi: upiId, amount: amount });
+    }
+
+    function openRechargeScreen() {
+      document.getElementById("rechargePage").classList.add("active");
+      renderRechargePlans();
+    }
+
+    function closeRechargeScreen() {
+      document.getElementById("rechargePage").classList.remove("active");
+    }
+
+    function handleRechargeNumberInput() {
+      const raw = document.getElementById("rechargeMobileInput").value.replace(/\D/g, "").slice(0, 10);
+      document.getElementById("rechargeMobileInput").value = raw;
+      document.getElementById("rechargeSubscriberName").textContent =
+        raw.length >= 4 ? generateNameForNumber(raw) : "-";
+    }
+
+    function selectSimOperator(simName) {
+      selectedSimOperator = simName;
+      document.querySelectorAll(".sim-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-sim") === simName);
+      });
+      document.getElementById("rechargeActiveSimBadge").textContent = simName;
+      document.getElementById("rechargePlansHeading").textContent = simName + " Recharge Plans";
+      renderRechargePlans();
+    }
+
+    function renderRechargePlans() {
+      const container = document.getElementById("rechargePlansList");
+      const plans = RECHARGE_PLANS[selectedSimOperator] || [];
+      container.innerHTML = plans
+        .map(
+          (p) => `
+          <div class="plan-card" onclick="chooseRechargePlan(${p.amount}, '${p.validity}', '${p.data}')">
+            <div class="plan-top">
+              <div class="plan-price">₹${p.amount}</div>
+              <span class="plan-sim-pill">${selectedSimOperator} • ${p.validity}</span>
+            </div>
+            <div class="plan-meta">Data: ${p.data} • Validity: ${p.validity}</div>
+            <div class="plan-desc">${p.desc}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function chooseRechargePlan(amount, validity, dataLimit) {
+      const num = document.getElementById("rechargeMobileInput").value.replace(/\D/g, "");
+      if (num.length < 10) {
+        alert("Pehle 10-digit mobile number likhein");
+        document.getElementById("rechargeMobileInput").focus();
+        return;
+      }
+      const subName = generateNameForNumber(num);
+      closeRechargeScreen();
+      startPinFlow("pay", {
+        name: `${selectedSimOperator} Recharge (${num})`,
+        upi: `${subName ? subName.toLowerCase().replace(/[^a-z0-9]/g, "") : num}@${selectedSimOperator.toLowerCase()}`,
+        amount: amount
+      });
     }
 
     function syncGreenMerchantPreview() {
@@ -1448,18 +903,13 @@
     async function openScanCamera() {
       document.getElementById("greenPayPage").classList.remove("active");
       document.getElementById("cameraFullscreen").classList.add("active");
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         return;
       }
-
       try {
-        videoStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } }
-        });
+        videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } } });
         const video = document.getElementById("qrVideo");
         video.srcObject = videoStream;
-
         if ("BarcodeDetector" in window) {
           const detector = new BarcodeDetector({ formats: ["qr_code"] });
           qrScanInterval = setInterval(async () => {
@@ -1485,13 +935,11 @@
     async function handleGalleryPhoto(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-
       const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
       if (cleanTitle) {
         document.getElementById("qrNameInput").value = cleanTitle;
         syncGreenMerchantPreview();
       }
-
       if ("BarcodeDetector" in window && typeof createImageBitmap === "function") {
         try {
           const bitmap = await createImageBitmap(file);
@@ -1502,7 +950,6 @@
           }
         } catch (_) {}
       }
-
       event.target.value = "";
       openGreenPayScreen();
     }
@@ -1532,12 +979,10 @@
       const qrName = document.getElementById("qrNameInput").value.trim() || "Sailendra Kumar";
       const upiId = document.getElementById("qrUpiInput").value.trim() || makeUpiFromName(qrName);
       const amount = Number(document.getElementById("qrAmountInput").value || 0);
-
       if (!amount || amount <= 0) {
         alert("Please enter valid amount");
         return;
       }
-
       closeGreenPayScreen();
       runRoundLoader("Processing payment...", () => {
         showPaymentSuccess({ name: qrName, upi: upiId, amount: amount });
@@ -1636,16 +1081,13 @@
 
     function showPaymentSuccess(data) {
       const initials = getInitials(data.name);
-
       const now = new Date();
       const dtText =
         now.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }) +
         " at " +
         now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
-
       const formattedAmt = "₹" + Number(data.amount).toLocaleString("en-IN");
       const utr = String(now.getTime()).slice(-12);
-
       lastReceipt = { ...data, dtText, formattedAmt, utr };
 
       document.getElementById("payAvatar").textContent = initials;
@@ -1657,7 +1099,6 @@
 
       const emptyEl = document.getElementById("emptyHistoryNote");
       if (emptyEl) emptyEl.remove();
-
       const item = document.createElement("div");
       item.className = "account-row";
       item.innerHTML = `
@@ -1668,7 +1109,6 @@
         <div style="font-weight:800; font-size:14px;">${formattedAmt}</div>
       `;
       document.getElementById("historyList").prepend(item);
-
       document.getElementById("paymentModal").classList.add("active");
       playChime();
     }
