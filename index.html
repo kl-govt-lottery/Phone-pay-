@@ -264,7 +264,7 @@
       cursor: pointer;
     }
 
-    /* FULL-SCREEN CAMERA SCANNER (ONLY FROM BOTTOM SCAN BUTTON) */
+    /* FULL-SCREEN CAMERA SCANNER WITH CENTER 4-CORNER LIGHT */
     .camera-fullscreen {
       display: none;
       position: fixed;
@@ -308,23 +308,22 @@
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
     }
 
-    /* Exact Center 4-Corner Illuminated Light */
     .camera-reticle {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 4;
-      width: 224px;
-      height: 224px;
+      width: 228px;
+      height: 228px;
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.36);
       pointer-events: none;
     }
 
     .corner-light {
       position: absolute;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-color: #e9d5ff;
       border-style: solid;
       filter: drop-shadow(0 0 8px #c084fc) drop-shadow(0 0 14px #a855f7);
@@ -358,41 +357,165 @@
       border-bottom-right-radius: 14px;
     }
 
-    /* Elevated Pay Panel Without Extra Text Below */
-    .camera-bottom-panel {
+    .scan-continue-wrap {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 28px;
+      left: 18px;
+      right: 18px;
+      bottom: 48px;
       z-index: 6;
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--pp-text);
-      border-radius: 20px;
-      padding: 12px 14px 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .form-group {
-      margin-bottom: 9px;
-    }
-
-    .form-input {
+    .scan-green-continue-btn {
       width: 100%;
-      padding: 9px 12px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 140, 69, 0.45);
+    }
+
+    /* PHONEPE GREEN VIEW AMOUNT & PAYMENT PAGE */
+    .green-pay-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #f3f4f8;
+      z-index: 94;
+      overflow-y: auto;
+      padding-bottom: 36px;
+    }
+
+    .green-pay-page.active {
+      display: block;
+    }
+
+    .green-hero-header {
+      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
+      color: #ffffff;
+      padding: 20px 16px 26px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    .green-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .green-back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 10px;
-      border: 1px solid #d1d5db;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .green-merchant-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .green-merchant-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--pp-green-dark);
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .green-form-card {
+      background: #ffffff;
+      margin: -12px 14px 14px;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    }
+
+    .green-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .green-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
       background: #f9fafb;
       color: #111827;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 600;
       outline: none;
     }
 
-    .pay-submit-btn {
+    .green-input:focus {
+      border-color: var(--pp-green);
+      background: #ffffff;
+    }
+
+    .green-amount-input {
       width: 100%;
-      padding: 12px;
-      margin-top: 4px;
-      font-size: 14px;
+      padding: 12px 14px;
       border-radius: 12px;
+      border: 1.5px solid #00b85c;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 22px;
+      font-weight: 900;
+      outline: none;
+    }
+
+    .green-bank-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #14532d;
+    }
+
+    .green-pay-action-wrap {
+      margin: 18px 14px 0;
+    }
+
+    .green-pay-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 140, 69, 0.35);
     }
 
     /* WHITE UPI PIN MODAL */
@@ -484,12 +607,12 @@
       cursor: pointer;
     }
 
-    /* 2-SECOND ROUND SPINNER OVERLAY */
+    /* 2-SECOND ROUND CIRCLE SPINNER OVERLAY */
     .loader-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       z-index: 110;
       flex-direction: column;
       align-items: center;
@@ -506,8 +629,8 @@
       width: 64px;
       height: 64px;
       border: 5px solid #e5e7eb;
-      border-top: 5px solid var(--pp-purple);
-      border-right: 5px solid var(--pp-green);
+      border-top: 5px solid var(--pp-green);
+      border-right: 5px solid var(--pp-purple);
       border-radius: 50%;
       animation: spinCircle 0.75s linear infinite;
     }
@@ -838,7 +961,7 @@
     <main id="screen-search" class="screen">
       <div class="card">
         <div class="section-title">Search</div>
-        <input type="text" class="form-input" placeholder="Search UPI, recharge, bills, loans..." />
+        <input type="text" class="green-input" placeholder="Search UPI, recharge, bills, loans..." />
       </div>
     </main>
 
@@ -885,7 +1008,7 @@
       </div>
     </main>
 
-    <!-- FULL-SCREEN CAMERA SCANNER (OPENS ONLY ON SCAN BUTTON) -->
+    <!-- FULL-SCREEN CAMERA SCANNER (CENTER 4-CORNER LIGHT, NO QR DETAILS BELOW) -->
     <section id="cameraFullscreen" class="camera-fullscreen">
       <div class="camera-live-area">
         <video id="qrVideo" autoplay playsinline muted></video>
@@ -894,7 +1017,6 @@
           <button class="btn-purple" style="padding:6px 12px;" onclick="closeScanCamera()">Close</button>
         </div>
 
-        <!-- Center 4-Corner Light -->
         <div class="camera-reticle" aria-hidden="true">
           <span class="corner-light tl"></span>
           <span class="corner-light tr"></span>
@@ -902,21 +1024,77 @@
           <span class="corner-light br"></span>
         </div>
 
-        <!-- Elevated Inputs & Pay Button (No Extra Text Below) -->
-        <div class="camera-bottom-panel">
-          <div class="form-group">
-            <input id="qrNameInput" class="form-input" type="text" placeholder="QR Name" />
-          </div>
-          <div class="form-group">
-            <input id="qrUpiInput" class="form-input" type="text" placeholder="UPI ID (e.g. merchant@okaxis)" />
-          </div>
-          <div class="form-group">
-            <input id="qrAmountInput" class="form-input" type="number" placeholder="Amount (₹)" />
-          </div>
-          <button class="btn-purple pay-submit-btn" onclick="proceedToPayFromScan()">
-            Proceed to Pay
+        <div class="scan-continue-wrap">
+          <button class="scan-green-continue-btn" onclick="openGreenPayScreen()">
+            Enter Amount &amp; Pay
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- PHONEPE GREEN VIEW PAYMENT PAGE -->
+    <section id="greenPayPage" class="green-pay-page">
+      <div class="green-hero-header">
+        <div class="green-top-nav">
+          <button class="green-back-btn" onclick="backToScanFromGreenPay()">← Scan</button>
+          <strong style="font-size:15px;">PhonePe UPI Payment</strong>
+          <button class="green-back-btn" onclick="closeGreenPayScreen()">Close</button>
+        </div>
+
+        <div class="green-merchant-box">
+          <div id="greenAvatar" class="green-merchant-avatar">SK</div>
+          <div>
+            <div id="greenHeaderName" style="font-size:17px; font-weight:800;">Sailendra Kumar</div>
+            <div id="greenHeaderUpi" style="font-size:12px; opacity:0.92;">sailendrakumar@upi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="green-form-card">
+        <div style="margin-bottom:12px;">
+          <label class="green-label" for="qrNameInput">Paying To (Name)</label>
+          <input
+            id="qrNameInput"
+            class="green-input"
+            type="text"
+            value="Sailendra Kumar"
+            placeholder="Enter name (e.g. Sailendra Kumar)"
+            oninput="syncGreenMerchantPreview()"
+          />
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="green-label" for="qrUpiInput">UPI ID</label>
+          <input
+            id="qrUpiInput"
+            class="green-input"
+            type="text"
+            placeholder="Enter UPI ID (optional)"
+            oninput="syncGreenMerchantPreview()"
+          />
+        </div>
+
+        <div>
+          <label class="green-label" for="qrAmountInput">Enter Amount (₹)</label>
+          <input
+            id="qrAmountInput"
+            class="green-amount-input"
+            type="number"
+            inputmode="numeric"
+            placeholder="₹ 0"
+          />
+        </div>
+
+        <div class="green-bank-strip">
+          <span>Debit from: Punjab National Bank - 8761</span>
+          <span>UPI</span>
+        </div>
+      </div>
+
+      <div class="green-pay-action-wrap">
+        <button class="green-pay-btn" onclick="submitGreenPayment()">
+          Pay Now
+        </button>
       </div>
     </section>
 
@@ -964,10 +1142,10 @@
       </div>
     </div>
 
-    <!-- 2-SECOND ROUND SPINNER OVERLAY -->
+    <!-- 2-SECOND ROUND CIRCLE SPINNER OVERLAY -->
     <div id="loaderOverlay" class="loader-overlay">
       <div class="round-spinner"></div>
-      <div id="loaderText" style="font-size:14px; font-weight:700;">Processing...</div>
+      <div id="loaderText" style="font-size:14px; font-weight:700;">Processing payment...</div>
     </div>
 
     <!-- BALANCE CHECK SUCCESSFUL VIEW -->
@@ -1006,7 +1184,7 @@
 
       <div class="pay-body-card">
         <div class="pay-payee-row">
-          <div id="payAvatar" class="pay-avatar">QR</div>
+          <div id="payAvatar" class="pay-avatar">SK</div>
           <div>
             <div id="payReceiverName" style="font-size:16px; font-weight:800; color:#111827;"></div>
             <div id="payReceiverUpi" style="font-size:12px; color:var(--pp-muted);"></div>
@@ -1065,6 +1243,33 @@
     let videoStream = null;
     let qrScanInterval = null;
 
+    function getInitials(nameText) {
+      return (
+        String(nameText || "SK")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => w[0].toUpperCase())
+          .join("")
+          .slice(0, 2) || "SK"
+      );
+    }
+
+    function makeUpiFromName(nameText) {
+      const slug = String(nameText || "merchant")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      return (slug || "merchant") + "@upi";
+    }
+
+    function syncGreenMerchantPreview() {
+      const nameVal = document.getElementById("qrNameInput").value.trim() || "Sailendra Kumar";
+      const upiVal = document.getElementById("qrUpiInput").value.trim() || makeUpiFromName(nameVal);
+      document.getElementById("greenHeaderName").textContent = nameVal;
+      document.getElementById("greenHeaderUpi").textContent = upiVal;
+      document.getElementById("greenAvatar").textContent = getInitials(nameVal);
+    }
+
     function switchTab(screenId) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       const el = document.getElementById(screenId);
@@ -1088,21 +1293,32 @@
           if (pn) document.getElementById("qrNameInput").value = pn;
           if (pa) document.getElementById("qrUpiInput").value = pa;
           if (am) document.getElementById("qrAmountInput").value = am;
+          syncGreenMerchantPreview();
           return;
         }
       } catch (_) {}
-      if (rawText && !document.getElementById("qrNameInput").value) {
+      if (rawText) {
         document.getElementById("qrNameInput").value = rawText.trim();
+        syncGreenMerchantPreview();
+      }
+    }
+
+    function stopCameraStreamOnly() {
+      if (qrScanInterval) {
+        clearInterval(qrScanInterval);
+        qrScanInterval = null;
+      }
+      if (videoStream) {
+        videoStream.getTracks().forEach((t) => t.stop());
+        videoStream = null;
       }
     }
 
     async function openScanCamera() {
+      document.getElementById("greenPayPage").classList.remove("active");
       document.getElementById("cameraFullscreen").classList.add("active");
-      const hintEl = document.getElementById("cameraHint");
-      if (hintEl) hintEl.textContent = "Starting camera...";
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (hintEl) hintEl.textContent = "Camera not supported here. Enter QR Name below.";
         return;
       }
 
@@ -1112,7 +1328,6 @@
         });
         const video = document.getElementById("qrVideo");
         video.srcObject = videoStream;
-        if (hintEl) hintEl.textContent = "Camera open. Point at QR code.";
 
         if ("BarcodeDetector" in window) {
           const detector = new BarcodeDetector({ formats: ["qr_code"] });
@@ -1122,66 +1337,55 @@
                 const results = await detector.detect(video);
                 if (results && results.length > 0 && results[0].rawValue) {
                   applyQrPayload(results[0].rawValue);
-                  const detectedName = document.getElementById("qrNameInput").value || results[0].rawValue;
-                  if (hintEl) hintEl.textContent = "Scanned: " + detectedName;
+                  openGreenPayScreen();
                 }
               } catch (_) {}
             }
           }, 500);
         }
-      } catch (_) {
-        if (hintEl) hintEl.textContent = "Camera permission denied/unavailable. Enter QR details below.";
-      }
+      } catch (_) {}
     }
 
     function closeScanCamera() {
-      if (qrScanInterval) {
-        clearInterval(qrScanInterval);
-        qrScanInterval = null;
-      }
-      if (videoStream) {
-        videoStream.getTracks().forEach((t) => t.stop());
-        videoStream = null;
-      }
+      stopCameraStreamOnly();
       document.getElementById("cameraFullscreen").classList.remove("active");
     }
 
-    function handleGalleryPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const fileNameEl = document.getElementById("galleryFileName");
-      if (fileNameEl) fileNameEl.textContent = file.name;
-      const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
-      if (cleanTitle && !document.getElementById("qrNameInput").value) {
-        document.getElementById("qrNameInput").value = cleanTitle.toUpperCase();
-      }
-      if ("BarcodeDetector" in window && typeof createImageBitmap === "function") {
-        createImageBitmap(file)
-          .then(async (bitmap) => {
-            const detector = new BarcodeDetector({ formats: ["qr_code"] });
-            const codes = await detector.detect(bitmap);
-            if (codes && codes.length > 0 && codes[0].rawValue) {
-              applyQrPayload(codes[0].rawValue);
-            }
-          })
-          .catch(() => {});
-      }
+    function openGreenPayScreen() {
+      stopCameraStreamOnly();
+      document.getElementById("cameraFullscreen").classList.remove("active");
+      syncGreenMerchantPreview();
+      document.getElementById("greenPayPage").classList.add("active");
+      setTimeout(() => {
+        document.getElementById("qrAmountInput").focus();
+      }, 100);
     }
 
-    function proceedToPayFromScan() {
-      const qrName = document.getElementById("qrNameInput").value.trim();
-      const upiId = document.getElementById("qrUpiInput").value.trim() || "merchant@upi";
+    function backToScanFromGreenPay() {
+      document.getElementById("greenPayPage").classList.remove("active");
+      openScanCamera();
+    }
+
+    function closeGreenPayScreen() {
+      stopCameraStreamOnly();
+      document.getElementById("greenPayPage").classList.remove("active");
+      document.getElementById("cameraFullscreen").classList.remove("active");
+    }
+
+    function submitGreenPayment() {
+      const qrName = document.getElementById("qrNameInput").value.trim() || "Sailendra Kumar";
+      const upiId = document.getElementById("qrUpiInput").value.trim() || makeUpiFromName(qrName);
       const amount = Number(document.getElementById("qrAmountInput").value || 0);
-      if (!qrName) {
-        alert("Please enter or scan QR Name");
-        return;
-      }
+
       if (!amount || amount <= 0) {
         alert("Please enter valid amount");
         return;
       }
-      closeScanCamera();
-      startPinFlow("pay", { name: qrName, upi: upiId, amount: amount });
+
+      closeGreenPayScreen();
+      runRoundLoader("Processing payment...", () => {
+        showPaymentSuccess({ name: qrName, upi: upiId, amount: amount });
+      });
     }
 
     function startPinFlow(action, data) {
@@ -1275,13 +1479,7 @@
     }
 
     function showPaymentSuccess(data) {
-      const initials =
-        data.name
-          .split(/\s+/)
-          .filter(Boolean)
-          .map((w) => w[0].toUpperCase())
-          .join("")
-          .slice(0, 2) || "QR";
+      const initials = getInitials(data.name);
 
       const now = new Date();
       const dtText =
