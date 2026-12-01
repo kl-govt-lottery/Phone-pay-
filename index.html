@@ -80,7 +80,8 @@
     .green-input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #d1d5db; background: #f9fafb; color: #111827; font-size: 14px; font-weight: 600; outline: none; }
     .green-input:focus { border-color: var(--pp-green); background: #ffffff; }
     .green-amount-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #00b85c; background: #ecfdf5; color: #065f46; font-size: 22px; font-weight: 900; outline: none; }
-    .green-bank-strip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #14532d; }
+    .green-bank-strip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #14532d; }
+    .bank-select-inline { border: 1px solid #86efac; background: #ffffff; color: #14532d; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 5px 8px; outline: none; cursor: pointer; }
     .green-pay-action-wrap { margin: 22px 14px 0; }
     .green-pay-btn { width: 100%; padding: 14px 16px; border: none; border-radius: 14px; background: linear-gradient(135deg, #00b85c 0%, #008c45 100%); color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(0, 140, 69, 0.35); }
 
@@ -133,7 +134,8 @@
     .pay-top-banner { background: linear-gradient(180deg, #00b259 0%, #00944a 100%); color: #ffffff; padding: 14px 16px 32px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
     .pay-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .pay-icon-btn { background: transparent; border: none; color: #ffffff; font-size: 20px; font-weight: 700; cursor: pointer; padding: 4px 8px; }
-    .pay-check-circle { width: 42px; height: 42px; border-radius: 50%; background: #ffffff; color: #009e4f; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14); }
+    .pay-check-circle { width: 44px; height: 44px; border-radius: 50%; background: #ffffff; color: #009e4f; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14); }
+    .pay-check-circle svg { width: 24px; height: 24px; display: block; }
     .pay-status-title { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
     .pay-status-time { font-size: 12px; margin-top: 4px; opacity: 0.95; }
     .pay-body-card { background: #ffffff; margin: -18px 12px 10px; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06); }
@@ -291,7 +293,19 @@
               <div style="font-size:11px; color:var(--pp-muted);">Bank Account</div>
             </div>
           </div>
-          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'Punjab National Bank - 8761', balance: '₹13.79' })">
+          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'Punjab National Bank - 8761', bankLabel: 'Punjab National Bank', last4: '8761', balance: '₹13.79' })">
+            Check
+          </button>
+        </div>
+        <div class="account-row">
+          <div class="account-left">
+            <div class="account-badge">SBI</div>
+            <div>
+              <div style="font-weight:700; font-size:13px;">State Bank of India - 4386</div>
+              <div style="font-size:11px; color:var(--pp-muted);">Bank Account</div>
+            </div>
+          </div>
+          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'State Bank of India - 4386', bankLabel: 'State Bank of India', last4: '4386', balance: '₹4,250.00' })">
             Check
           </button>
         </div>
@@ -303,7 +317,7 @@
               <div style="font-size:11px; color:var(--pp-muted);">Wallet Balance</div>
             </div>
           </div>
-          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'PhonePe Wallet', balance: '₹20.00' })">
+          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'PhonePe Wallet', bankLabel: 'PhonePe Wallet', last4: 'WLT', balance: '₹20.00' })">
             Check
           </button>
         </div>
@@ -338,53 +352,31 @@
           </div>
         </div>
       </div>
-
       <div class="green-form-card">
         <div style="margin-bottom:12px;">
           <label class="green-label" for="mobileNumberInput">Mobile Number</label>
-          <input
-            id="mobileNumberInput"
-            class="green-input"
-            type="tel"
-            inputmode="numeric"
-            maxlength="10"
-            placeholder="10-digit mobile number likhein"
-            oninput="handleMobileNumberInput()"
-          />
+          <input id="mobileNumberInput" class="green-input" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number likhein" oninput="handleMobileNumberInput()" />
           <div id="mobileDetectedBar" class="detected-name-badge">
             <span>Contact Name: <strong id="mobileDetectedName">-</strong></span>
             <span id="mobileUpiPreview" style="font-size:11px; color:var(--pp-purple);"></span>
           </div>
         </div>
-
         <div style="margin-bottom:12px;">
           <label class="green-label" for="mobileReceiverNameInput">Receiver Name (Auto / Editable)</label>
-          <input
-            id="mobileReceiverNameInput"
-            class="green-input"
-            type="text"
-            placeholder="Number likhne par naam apne aap aayega"
-            oninput="syncMobilePreviewFromInputs()"
-          />
+          <input id="mobileReceiverNameInput" class="green-input" type="text" placeholder="Number likhne par naam apne aap aayega" oninput="syncMobilePreviewFromInputs()" />
         </div>
-
         <div>
           <label class="green-label" for="mobileAmountInput">Enter Amount (₹)</label>
-          <input
-            id="mobileAmountInput"
-            class="green-amount-input"
-            type="number"
-            inputmode="numeric"
-            placeholder="₹ 0"
-          />
+          <input id="mobileAmountInput" class="green-amount-input" type="number" inputmode="numeric" placeholder="₹ 0" />
         </div>
-
         <div class="green-bank-strip">
-          <span>Debit from: Punjab National Bank - 8761</span>
-          <span>UPI</span>
+          <label for="mobileBankSelect">Debit from:</label>
+          <select id="mobileBankSelect" class="bank-select-inline">
+            <option value="Punjab National Bank - 8761">Punjab National Bank - 8761</option>
+            <option value="State Bank of India - 4386">State Bank of India - 4386</option>
+          </select>
         </div>
       </div>
-
       <div class="green-pay-action-wrap">
         <button class="green-pay-btn" onclick="submitMobilePayment()">Pay Now</button>
       </div>
@@ -402,25 +394,15 @@
           Apna mobile number aur SIM (Jio, Airtel, Vi, BSNL) chunein aur plan par tap karein.
         </div>
       </div>
-
       <div class="green-form-card">
         <div style="margin-bottom:12px;">
           <label class="green-label" for="rechargeMobileInput">Mobile Number</label>
-          <input
-            id="rechargeMobileInput"
-            class="green-input"
-            type="tel"
-            inputmode="numeric"
-            maxlength="10"
-            placeholder="10-digit mobile number likhein"
-            oninput="handleRechargeNumberInput()"
-          />
+          <input id="rechargeMobileInput" class="green-input" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number likhein" oninput="handleRechargeNumberInput()" />
           <div class="detected-name-badge">
             <span>Subscriber: <strong id="rechargeSubscriberName">-</strong></span>
             <span id="rechargeActiveSimBadge" style="font-size:11px; color:var(--pp-purple);">Jio</span>
           </div>
         </div>
-
         <div class="green-label" style="margin-top:10px;">Select SIM Operator</div>
         <div class="sim-tabs" id="simTabs">
           <button class="sim-tab-btn active" data-sim="Jio" onclick="selectSimOperator('Jio')">Jio</button>
@@ -428,8 +410,14 @@
           <button class="sim-tab-btn" data-sim="Vi" onclick="selectSimOperator('Vi')">Vi</button>
           <button class="sim-tab-btn" data-sim="BSNL" onclick="selectSimOperator('BSNL')">BSNL</button>
         </div>
+        <div class="green-bank-strip">
+          <label for="rechargeBankSelect">Debit from:</label>
+          <select id="rechargeBankSelect" class="bank-select-inline">
+            <option value="Punjab National Bank - 8761">Punjab National Bank - 8761</option>
+            <option value="State Bank of India - 4386">State Bank of India - 4386</option>
+          </select>
+        </div>
       </div>
-
       <div style="padding: 0 14px;">
         <div class="section-title" id="rechargePlansHeading">Jio Recharge Plans</div>
         <div id="rechargePlansList"></div>
@@ -478,7 +466,6 @@
           </div>
         </div>
       </div>
-
       <div class="green-form-card">
         <div style="margin-bottom:12px;">
           <label class="green-label" for="qrNameInput">Paying To (Name)</label>
@@ -493,11 +480,13 @@
           <input id="qrAmountInput" class="green-amount-input" type="number" inputmode="numeric" placeholder="₹ 0" />
         </div>
         <div class="green-bank-strip">
-          <span>Debit from: Punjab National Bank - 8761</span>
-          <span>UPI</span>
+          <label for="qrBankSelect">Debit from:</label>
+          <select id="qrBankSelect" class="bank-select-inline">
+            <option value="Punjab National Bank - 8761">Punjab National Bank - 8761</option>
+            <option value="State Bank of India - 4386">State Bank of India - 4386</option>
+          </select>
         </div>
       </div>
-
       <div class="green-pay-action-wrap">
         <button class="green-pay-btn" onclick="submitGreenPayment()">Pay Now</button>
       </div>
@@ -512,13 +501,12 @@
         </div>
         <div class="pin-bank-card">
           <div>
-            <div style="font-size:13px; font-weight:700;">Punjab National Bank</div>
-            <div style="font-size:11px; color:var(--pp-muted);">Account **8761</div>
+            <div id="pinBankTitle" style="font-size:13px; font-weight:700;">Punjab National Bank</div>
+            <div id="pinBankSub" style="font-size:11px; color:var(--pp-muted);">Account **8761</div>
           </div>
           <div style="font-weight:800; font-size:14px; color:var(--pp-purple);">UPI</div>
         </div>
       </div>
-
       <div class="pin-display-area">
         <div id="pinPromptText" class="pin-action-desc">Enter UPI PIN</div>
         <div class="pin-dots">
@@ -530,7 +518,6 @@
           <div class="pin-dot"></div>
         </div>
       </div>
-
       <div class="keypad">
         <button class="key-btn" onclick="pressPin('1')">1</button>
         <button class="key-btn" onclick="pressPin('2')">2</button>
@@ -585,11 +572,14 @@
           <span style="font-size:13px; font-weight:700; opacity:0.95;">Transaction Receipt</span>
           <button class="pay-icon-btn" onclick="showInfo('PhonePe Help & Support')">?</button>
         </div>
-        <div class="pay-check-circle">✓</div>
+        <div class="pay-check-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
         <div class="pay-status-title">Payment Successful</div>
         <div id="payDateTime" class="pay-status-time"></div>
       </div>
-
       <div class="pay-body-card">
         <div class="pay-paid-to-label">Paid to</div>
         <div class="pay-payee-row">
@@ -605,7 +595,7 @@
         <div class="pay-meta-box">
           <div class="pay-meta-row">
             <span style="color:#6b7280;">Debited from</span>
-            <span style="font-weight:700; color:#111827;">Punjab National Bank - 8761</span>
+            <span id="payDebitedBank" style="font-weight:700; color:#111827;">Punjab National Bank - 8761</span>
           </div>
           <div class="pay-meta-row">
             <span style="color:#6b7280;">UTR No.</span>
@@ -618,7 +608,6 @@
           <button class="pay-action-btn" onclick="showInfo('Share Receipt')">Share Receipt</button>
         </div>
       </div>
-
       <div class="pay-promo-card" onclick="showInfo('Get Term Life | Save up to ₹46,800 on taxes')">
         <div>
           <div style="font-size:12px; font-weight:800; color:#111827;">Get Term Life | Save up to ₹46,800 on taxes</div>
@@ -626,7 +615,6 @@
         </div>
         <span style="font-size:16px; color:#5f259f; font-weight:800;">›</span>
       </div>
-
       <button class="pay-done-btn" onclick="closePaymentModal()">DONE</button>
     </section>
 
@@ -656,6 +644,7 @@
 
   <script>
     const EXACT_PIN = "258080";
+    const DEFAULT_BANK = "Punjab National Bank - 8761";
     let pinValue = "";
     let pendingAction = null;
     let pendingData = {};
@@ -697,6 +686,14 @@
         { amount: 797, validity: "300 Days", data: "2 GB/day (60 days)", desc: "Long validity pack with voice & data benefits" }
       ]
     };
+
+    function parseBankInfo(bankStr) {
+      const val = String(bankStr || DEFAULT_BANK);
+      const parts = val.split(" - ");
+      const bankLabel = parts[0] || "Punjab National Bank";
+      const last4 = parts[1] || "8761";
+      return { bankAccount: val, bankLabel, last4 };
+    }
 
     function getInitials(nameText) {
       return (
@@ -742,7 +739,6 @@
     function handleMobileNumberInput() {
       const raw = document.getElementById("mobileNumberInput").value.replace(/\D/g, "").slice(0, 10);
       document.getElementById("mobileNumberInput").value = raw;
-
       const nameInput = document.getElementById("mobileReceiverNameInput");
       if (raw.length >= 4) {
         const autoName = generateNameForNumber(raw);
@@ -782,9 +778,11 @@
         alert("Please enter valid amount");
         return;
       }
+      const selectedBank = document.getElementById("mobileBankSelect").value;
+      const bankInfo = parseBankInfo(selectedBank);
       const upiId = num + "@ybl";
       closeMobilePayScreen();
-      startPinFlow("pay", { name: receiverName, upi: upiId, amount: amount });
+      startPinFlow("pay", { name: receiverName, upi: upiId, amount: amount, ...bankInfo });
     }
 
     function openRechargeScreen() {
@@ -799,8 +797,7 @@
     function handleRechargeNumberInput() {
       const raw = document.getElementById("rechargeMobileInput").value.replace(/\D/g, "").slice(0, 10);
       document.getElementById("rechargeMobileInput").value = raw;
-      document.getElementById("rechargeSubscriberName").textContent =
-        raw.length >= 4 ? generateNameForNumber(raw) : "-";
+      document.getElementById("rechargeSubscriberName").textContent = raw.length >= 4 ? generateNameForNumber(raw) : "-";
     }
 
     function selectSimOperator(simName) {
@@ -840,11 +837,14 @@
         return;
       }
       const subName = generateNameForNumber(num);
+      const selectedBank = document.getElementById("rechargeBankSelect").value;
+      const bankInfo = parseBankInfo(selectedBank);
       closeRechargeScreen();
       startPinFlow("pay", {
         name: `${selectedSimOperator} Recharge (${num})`,
         upi: `${subName ? subName.toLowerCase().replace(/[^a-z0-9]/g, "") : num}@${selectedSimOperator.toLowerCase()}`,
-        amount: amount
+        amount: amount,
+        ...bankInfo
       });
     }
 
@@ -983,10 +983,10 @@
         alert("Please enter valid amount");
         return;
       }
+      const selectedBank = document.getElementById("qrBankSelect").value;
+      const bankInfo = parseBankInfo(selectedBank);
       closeGreenPayScreen();
-      runRoundLoader("Processing payment...", () => {
-        showPaymentSuccess({ name: qrName, upi: upiId, amount: amount });
-      });
+      startPinFlow("pay", { name: qrName, upi: upiId, amount: amount, ...bankInfo });
     }
 
     function startPinFlow(action, data) {
@@ -994,6 +994,10 @@
       pendingData = data;
       pinValue = "";
       updatePinDots();
+      const bankInfo = parseBankInfo(data.bankAccount || data.accountName || DEFAULT_BANK);
+      document.getElementById("pinBankTitle").textContent = bankInfo.bankLabel;
+      document.getElementById("pinBankSub").textContent =
+        bankInfo.last4 === "WLT" ? "Wallet Account" : "Account **" + bankInfo.last4;
       document.getElementById("pinPromptText").textContent =
         action === "balance"
           ? "Check balance for " + data.accountName
@@ -1062,25 +1066,39 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
-          gain.gain.setValueAtTime(0.01, ctx.currentTime + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + i * 0.08 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.08);
-          osc.stop(ctx.currentTime + i * 0.08 + 0.28);
+        const now = ctx.currentTime;
+
+        // Crisp PhonePe-style harmonic confirmation chime (E5 -> B5 -> E6 with warm fifth)
+        const steps = [
+          { time: 0.0, freqs: [659.25, 1318.51], dur: 0.16, peak: 0.18 },
+          { time: 0.11, freqs: [987.77, 1975.53], dur: 0.42, peak: 0.22 }
+        ];
+
+        steps.forEach((step) => {
+          step.freqs.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = idx === 0 ? "triangle" : "sine";
+            const start = now + step.time;
+            const vol = idx === 0 ? step.peak : step.peak * 0.28;
+
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(vol, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + step.dur);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + step.dur + 0.02);
+          });
         });
       } catch (_) {}
     }
 
     function showPaymentSuccess(data) {
       const initials = getInitials(data.name);
+      const bankAccount = data.bankAccount || DEFAULT_BANK;
       const now = new Date();
       const dtText =
         now.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }) +
@@ -1088,23 +1106,25 @@
         now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
       const formattedAmt = "₹" + Number(data.amount).toLocaleString("en-IN");
       const utr = String(now.getTime()).slice(-12);
-      lastReceipt = { ...data, dtText, formattedAmt, utr };
+      lastReceipt = { ...data, bankAccount, dtText, formattedAmt, utr };
 
       document.getElementById("payAvatar").textContent = initials;
       document.getElementById("payReceiverName").textContent = data.name;
       document.getElementById("payReceiverUpi").textContent = data.upi;
       document.getElementById("payAmountBox").textContent = formattedAmt;
+      document.getElementById("payDebitedBank").textContent = bankAccount;
       document.getElementById("payDateTime").textContent = dtText;
       document.getElementById("payUtrText").textContent = utr;
 
       const emptyEl = document.getElementById("emptyHistoryNote");
       if (emptyEl) emptyEl.remove();
+
       const item = document.createElement("div");
       item.className = "account-row";
       item.innerHTML = `
         <div>
           <div style="font-weight:700; font-size:13px;">${data.name}</div>
-          <div style="font-size:11px; color:var(--pp-muted);">${data.upi} • ${dtText}</div>
+          <div style="font-size:11px; color:var(--pp-muted);">${data.upi} • ${bankAccount} • ${dtText}</div>
         </div>
         <div style="font-weight:800; font-size:14px;">${formattedAmt}</div>
       `;
@@ -1122,7 +1142,9 @@
           lastReceipt.upi +
           "\nAmount: " +
           lastReceipt.formattedAmt +
-          "\nDebited from: Punjab National Bank - 8761\nUTR No.: " +
+          "\nDebited from: " +
+          (lastReceipt.bankAccount || DEFAULT_BANK) +
+          "\nUTR No.: " +
           lastReceipt.utr
       );
     }
