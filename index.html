@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PhonePe UI</title>
+  <title>PhonePe</title>
   <style>
     :root {
       --pp-purple: #5f259f;
       --pp-purple-dark: #3b1466;
       --pp-purple-light: #f3ebff;
       --pp-green: #00b85c;
-      --pp-bg: #f4f5f9;
+      --pp-green-dark: #008c45;
+      --pp-bg: #f3f4f8;
       --pp-card: #ffffff;
-      --pp-text: #1a1a2e;
+      --pp-text: #111827;
       --pp-muted: #6b7280;
       --pp-border: #e5e7eb;
     }
@@ -26,7 +27,7 @@
     }
 
     body {
-      background: #0f172a;
+      background: #e5e7eb;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -38,12 +39,11 @@
       min-height: 100vh;
       background: var(--pp-bg);
       position: relative;
-      padding-bottom: 78px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      padding-bottom: 76px;
       overflow-x: hidden;
     }
 
-    /* Top Header */
+    /* Header */
     .top-header {
       background: var(--pp-purple);
       color: #fff;
@@ -53,7 +53,7 @@
       justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
     }
 
     .header-left {
@@ -69,7 +69,7 @@
       background: #ffffff;
       color: var(--pp-purple);
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -79,9 +79,6 @@
     .header-title {
       font-size: 14px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .header-sub {
@@ -106,7 +103,6 @@
       display: block;
     }
 
-    /* Promo Banner (24K Gold / Daily Saving) */
     .gold-banner {
       background: linear-gradient(90deg, #2b1055 0%, #4c1d95 60%, #78350f 100%);
       color: #fff;
@@ -120,7 +116,7 @@
     }
 
     .gold-badge {
-      background: #f59e0b;
+      background: #fbbf24;
       color: #111827;
       font-size: 10px;
       font-weight: 800;
@@ -137,7 +133,7 @@
 
     .gold-sub {
       font-size: 10px;
-      opacity: 0.85;
+      opacity: 0.88;
       margin-top: 2px;
     }
 
@@ -153,7 +149,6 @@
       white-space: nowrap;
     }
 
-    /* Cards & Sections */
     .card {
       background: var(--pp-card);
       border-radius: 14px;
@@ -195,7 +190,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
     }
 
@@ -227,7 +222,6 @@
       cursor: pointer;
     }
 
-    /* Bank / Balance List */
     .account-row {
       display: flex;
       align-items: center;
@@ -264,108 +258,140 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Camera / QR Scanner Modal */
-    .camera-modal {
+    /* FULL-SCREEN CAMERA SCANNER (ONLY FROM BOTTOM SCAN BUTTON) */
+    .camera-fullscreen {
       display: none;
       position: fixed;
       inset: 0;
-      background: #05070c;
-      color: #fff;
-      z-index: 92;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      color: #ffffff;
+      z-index: 90;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px;
       overflow-y: auto;
     }
 
-    .camera-modal.active {
+    .camera-fullscreen.active {
       display: flex;
     }
 
-    .camera-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .camera-box {
+    .camera-live-area {
       position: relative;
       width: 100%;
-      height: 250px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      min-height: 56vh;
+      flex: 1;
+      background: #05070c;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     video#qrVideo {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .scan-frame {
-      position: absolute;
-      width: 185px;
-      height: 185px;
-      border: 2px solid #a855f7;
-      border-radius: 18px;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
+    .camera-hud-top {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
+    }
+
+    .camera-reticle {
+      position: relative;
+      z-index: 2;
+      width: 220px;
+      height: 220px;
+      border: 2.5px solid #c084fc;
+      border-radius: 20px;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.38);
       pointer-events: none;
     }
 
-    .qr-result-card {
-      background: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
+    .camera-bottom-sheet {
+      position: relative;
+      z-index: 3;
+      background: #ffffff;
+      color: var(--pp-text);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 14px 16px 20px;
+    }
+
+    .gallery-upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--pp-purple-light);
+      border-radius: 12px;
+    }
+
+    .gallery-btn {
+      background: #ffffff;
+      color: var(--pp-purple);
+      border: 1px solid var(--pp-purple);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .form-group {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .form-label {
       display: block;
       font-size: 11px;
-      color: #cbd5e1;
+      color: var(--pp-muted);
       margin-bottom: 4px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .form-input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #fff;
-      font-size: 14px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #111827;
+      font-size: 13px;
       outline: none;
     }
 
-    /* UPI PIN Modal */
+    /* WHITE UPI PIN MODAL */
     .pin-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: #0d131f;
+      background: #ffffff;
+      color: #111827;
       z-index: 100;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
-      color: #fff;
+      padding: 20px 18px;
     }
 
     .pin-modal.active {
@@ -376,15 +402,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid #e5e7eb;
       padding-bottom: 14px;
     }
 
     .pin-bank-card {
-      background: rgba(255, 255, 255, 0.05);
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
       border-radius: 12px;
-      padding: 14px;
-      margin-top: 15px;
+      padding: 12px 14px;
+      margin-top: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -392,12 +419,13 @@
 
     .pin-display-area {
       text-align: center;
-      margin: 24px 0;
+      margin: 22px 0;
     }
 
     .pin-action-desc {
       font-size: 13px;
-      color: #cbd5e1;
+      font-weight: 600;
+      color: #374151;
       margin-bottom: 16px;
     }
 
@@ -411,47 +439,48 @@
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      border: 2px solid #64748b;
+      border: 2px solid #9ca3af;
+      background: #ffffff;
     }
 
     .pin-dot.filled {
-      background: #a855f7;
-      border-color: #a855f7;
+      background: var(--pp-purple);
+      border-color: var(--pp-purple);
     }
 
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       max-width: 320px;
       margin: 0 auto;
       width: 100%;
     }
 
     .key-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
       border-radius: 50%;
       width: 64px;
       height: 64px;
       margin: 0 auto;
       font-size: 21px;
       font-weight: 700;
-      color: #fff;
+      color: #111827;
       cursor: pointer;
     }
 
-    /* 2-Second Round Spinner Loader */
+    /* 2-SECOND ROUND SPINNER OVERLAY */
     .loader-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       z-index: 110;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: #111827;
       gap: 14px;
     }
 
@@ -460,13 +489,13 @@
     }
 
     .round-spinner {
-      width: 62px;
-      height: 62px;
-      border: 5px solid rgba(255, 255, 255, 0.2);
-      border-top: 5px solid #a855f7;
-      border-right: 5px solid #22c55e;
+      width: 64px;
+      height: 64px;
+      border: 5px solid #e5e7eb;
+      border-top: 5px solid var(--pp-purple);
+      border-right: 5px solid var(--pp-green);
       border-radius: 50%;
-      animation: spinCircle 0.8s linear infinite;
+      animation: spinCircle 0.75s linear infinite;
     }
 
     @keyframes spinCircle {
@@ -475,12 +504,12 @@
       }
     }
 
-    /* Balance Result Modal */
+    /* BALANCE CHECK SUCCESSFUL VIEW */
     .balance-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: #f4f5f9;
+      background: #f3f4f8;
       z-index: 95;
       padding: 16px;
       overflow-y: auto;
@@ -490,62 +519,137 @@
       display: block;
     }
 
-    .bal-card {
-      background: #fff;
+    .bal-success-card {
+      background: #ffffff;
       border-radius: 16px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       text-align: center;
-      border: 1px solid var(--pp-border);
-      margin-top: 14px;
+      border: 1px solid #e5e7eb;
+      margin-top: 12px;
+    }
+
+    .bal-check-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--pp-green);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
     }
 
     .bal-amount {
       font-size: 32px;
       font-weight: 900;
-      color: var(--pp-text);
-      margin-top: 6px;
+      color: #111827;
+      margin-top: 4px;
     }
 
-    /* Payment Success Modal */
+    .promo-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      margin-top: 12px;
+    }
+
+    /* PAYMENT SUCCESSFUL VIEW */
     .payment-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: #f1f5f9;
+      background: #f3f4f8;
       z-index: 98;
       overflow-y: auto;
-      padding-bottom: 24px;
+      padding-bottom: 28px;
     }
 
     .payment-modal.active {
       display: block;
     }
 
-    .pay-banner {
-      background: linear-gradient(135deg, #00b85c 0%, #008f47 100%);
-      color: #fff;
-      padding: 30px 20px 24px;
+    .pay-top-banner {
+      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
+      color: #ffffff;
+      padding: 28px 18px 24px;
       text-align: center;
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
     }
 
-    .pay-card {
-      background: #fff;
-      margin: -14px 16px 14px;
-      border-radius: 16px;
-      padding: 18px;
-      border: 1px solid var(--pp-border);
+    .pay-check-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--pp-green);
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
     }
 
-    .pay-amt-box {
+    .pay-body-card {
+      background: #ffffff;
+      margin: -12px 14px 12px;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .pay-payee-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pay-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pp-purple);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pay-amount-box {
       text-align: center;
       padding: 14px 0;
       border-top: 1px dashed #cbd5e1;
       border-bottom: 1px dashed #cbd5e1;
       font-size: 30px;
       font-weight: 900;
-      color: var(--pp-text);
+      color: #111827;
+    }
+
+    .pay-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pay-action-btn {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pp-purple);
+      cursor: pointer;
     }
 
     /* Bottom Navigation */
@@ -562,7 +666,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
-      z-index: 50;
+      z-index: 40;
     }
 
     .nav-btn {
@@ -589,8 +693,8 @@
       height: 52px;
       border-radius: 50%;
       background: var(--pp-purple);
-      color: #fff;
-      border: 4px solid #fff;
+      color: #ffffff;
+      border: 4px solid #ffffff;
       box-shadow: 0 4px 12px rgba(95, 37, 159, 0.35);
       display: flex;
       align-items: center;
@@ -603,7 +707,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Header -->
+    <!-- Top Header -->
     <header class="top-header">
       <div class="header-left">
         <div class="avatar-circle">P</div>
@@ -620,25 +724,23 @@
 
     <!-- HOME SCREEN -->
     <main id="screen-home" class="screen active">
-      <!-- Gold / Savings Banner -->
       <div class="gold-banner">
         <div>
           <span class="gold-badge">24K GOLD</span>
           <div class="gold-title">Buy 24K Gold daily at just ₹10</div>
           <div class="gold-sub">Start saving in pure Gold &amp; Silver</div>
         </div>
-        <button class="gold-btn" onclick="openSectionMessage('24K Gold Savings')">Save Now</button>
+        <button class="gold-btn" onclick="showInfo('24K Gold Savings')">Save Now</button>
       </div>
 
-      <!-- Money Transfers -->
       <section class="card">
         <div class="section-title">Money Transfers</div>
         <div class="grid-4">
-          <button class="tile-btn" onclick="openScanCamera('To Mobile Number')">
+          <button class="tile-btn" onclick="showInfo('To Mobile Number')">
             <div class="tile-icon">📱</div>
             <div class="tile-label">To Mobile Number</div>
           </button>
-          <button class="tile-btn" onclick="openScanCamera('To Bank & Self A/c')">
+          <button class="tile-btn" onclick="showInfo('To Bank & Self A/c')">
             <div class="tile-icon">🏦</div>
             <div class="tile-label">To Bank &amp; Self A/c</div>
           </button>
@@ -651,69 +753,66 @@
             <div class="tile-label">Check Balance</div>
           </button>
         </div>
-
         <div class="mini-strip">
-          <div class="mini-pill" onclick="openSectionMessage('Refer & Earn')">
+          <div class="mini-pill" onclick="showInfo('Refer & Earn')">
             <span>🎁 Refer &amp; Earn</span>
             <span>→</span>
           </div>
-          <div class="mini-pill" onclick="openSectionMessage('Cashback Rewards')">
+          <div class="mini-pill" onclick="showInfo('Cashback')">
             <span>₹ Cashback</span>
             <span>→</span>
           </div>
         </div>
       </section>
 
-      <!-- Recharge & Bills -->
       <section class="card">
         <div class="section-title">Recharge &amp; Bills</div>
         <div class="grid-4">
-          <button class="tile-btn" onclick="openSectionMessage('Mobile Recharge')">
+          <button class="tile-btn" onclick="showInfo('Mobile Recharge')">
             <div class="tile-icon">📶</div>
             <div class="tile-label">Mobile Recharge</div>
           </button>
-          <button class="tile-btn" onclick="openSectionMessage('Rent via Credit Card')">
+          <button class="tile-btn" onclick="showInfo('Rent via Credit Card')">
             <div class="tile-icon">🏠</div>
             <div class="tile-label">Rent via Credit Card</div>
           </button>
-          <button class="tile-btn" onclick="openSectionMessage('Electricity Bill')">
+          <button class="tile-btn" onclick="showInfo('Electricity Bill')">
             <div class="tile-icon">💡</div>
             <div class="tile-label">Electricity Bill</div>
           </button>
-          <button class="tile-btn" onclick="openSectionMessage('Loan Repayment')">
+          <button class="tile-btn" onclick="showInfo('Loan Repayment')">
             <div class="tile-icon">📄</div>
             <div class="tile-label">Loan Repayment</div>
           </button>
         </div>
         <div class="mini-strip">
-          <div class="mini-pill" onclick="openSectionMessage('Free Jio SIM Offer')">
+          <div class="mini-pill" onclick="showInfo('Get Free Jio SIM*')">
             <span>📱 Get Free Jio SIM*</span>
             <span>→</span>
           </div>
-          <div class="mini-pill" onclick="openSectionMessage('More Recharge & Bills')">
-            <span>More Bills</span>
+          <div class="mini-pill" onclick="showInfo('More')">
+            <span>More</span>
             <span>→</span>
           </div>
         </div>
       </section>
 
-      <!-- Loans -->
       <section class="card">
         <div class="section-title">Loans</div>
         <div class="grid-4">
-          <button class="tile-btn" onclick="openSectionMessage('Personal Loan')">
+          <button class="tile-btn" onclick="showInfo('Personal Loan')">
             <div class="tile-icon">💰</div>
             <div class="tile-label">Personal Loan</div>
           </button>
-          <button class="tile-btn" onclick="openSectionMessage('Mutual Funds Loan')">
+          <button class="tile-btn" onclick="showInfo('Mutual Funds Loan')">
             <div class="tile-icon">📈</div>
             <div class="tile-label">Mutual Funds Loan</div>
           </button>
-          <button class="tile-btn" onclick="openSectionMessage('Gold Loan')">
+          <button class="tile-btn" onclick="showInfo('Gold Loan')">
             <div class="tile-icon">🪙</div>
             <div class="tile-label">Gold Loan</div>
           </button>
-          <button class="tile-btn" onclick="openSectionMessage('FREE Credit Score')">
+          <button class="tile-btn" onclick="showInfo('Credit Score')">
             <div class="tile-icon">⭐</div>
             <div class="tile-label">Credit Score</div>
           </button>
@@ -725,11 +824,11 @@
     <main id="screen-search" class="screen">
       <div class="card">
         <div class="section-title">Search</div>
-        <input type="text" class="form-input" style="background:#fff; color:#111827; border-color:#cbd5e1;" placeholder="Search UPI, recharge, bills, loans..." />
+        <input type="text" class="form-input" placeholder="Search UPI, recharge, bills, loans..." />
       </div>
     </main>
 
-    <!-- CHECK BALANCE / ACCOUNTS SCREEN -->
+    <!-- CHECK BALANCE ACCOUNTS LIST SCREEN -->
     <main id="screen-balance" class="screen">
       <div class="card">
         <div class="section-title">Check Balance</div>
@@ -742,7 +841,9 @@
               <div style="font-size:11px; color:var(--pp-muted);">Bank Account</div>
             </div>
           </div>
-          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'Punjab National Bank - 8761', balance: '₹50,000.00' })">Check</button>
+          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'Punjab National Bank - 8761', balance: '₹13.79' })">
+            Check
+          </button>
         </div>
 
         <div class="account-row">
@@ -753,7 +854,9 @@
               <div style="font-size:11px; color:var(--pp-muted);">Wallet Balance</div>
             </div>
           </div>
-          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'PhonePe Wallet', balance: '₹20.00' })">Check</button>
+          <button class="btn-purple" onclick="startPinFlow('balance', { accountName: 'PhonePe Wallet', balance: '₹20.00' })">
+            Check
+          </button>
         </div>
       </div>
     </main>
@@ -763,67 +866,78 @@
       <div class="card">
         <div class="section-title">History</div>
         <div id="historyList">
-          <div id="emptyHistoryMsg" style="font-size:12px; color:var(--pp-muted); padding:12px 0;">
-            No recent transactions yet. Scan a QR code to make a payment.
+          <div id="emptyHistoryNote" style="font-size:12px; color:var(--pp-muted); padding:10px 0;">
+            No transactions yet. Tap Scan below to make a payment.
           </div>
         </div>
       </div>
     </main>
 
-    <!-- CAMERA SCANNER MODAL (OPENS CAMERA ON SCAN, NO PIN HERE) -->
-    <section id="cameraModal" class="camera-modal">
-      <div>
-        <div class="camera-top">
-          <strong style="font-size:15px;">Scan Any QR Code</strong>
-          <button class="btn-purple" onclick="closeScanCamera()">Close</button>
+    <!-- FULL-SCREEN CAMERA SCANNER (OPENS ONLY ON SCAN BUTTON) -->
+    <section id="cameraFullscreen" class="camera-fullscreen">
+      <div class="camera-live-area">
+        <video id="qrVideo" autoplay playsinline muted></video>
+
+        <div class="camera-hud-top">
+          <strong style="font-size:15px;">Scan QR Code</strong>
+          <button class="btn-purple" style="padding:6px 12px;" onclick="closeScanCamera()">Close</button>
         </div>
 
-        <div class="camera-box">
-          <video id="qrVideo" autoplay playsinline muted></video>
-          <div class="scan-frame"></div>
-        </div>
-        <div id="cameraStatus" style="font-size:11px; color:#94a3b8; margin-top:8px; text-align:center;">
-          Opening camera... Point at any QR code or enter QR details below.
+        <div class="camera-reticle"></div>
+      </div>
+
+      <div class="camera-bottom-sheet">
+        <div id="cameraHint" style="font-size:11px; color:var(--pp-muted); margin-bottom:8px;">
+          Point camera at QR code or select QR photo from gallery below.
         </div>
 
-        <div class="qr-result-card">
-          <div class="form-group">
-            <label class="form-label" for="scannedQrName">Scanned QR Name</label>
-            <input id="scannedQrName" class="form-input" type="text" placeholder="QR Name will appear here" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="scannedQrUpi">Scanned UPI ID</label>
-            <input id="scannedQrUpi" class="form-input" type="text" placeholder="e.g. merchant@okaxis" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="scannedQrAmount">Amount (₹)</label>
-            <input id="scannedQrAmount" class="form-input" type="number" placeholder="Enter amount" />
-          </div>
-          <button class="btn-purple" style="width:100%; padding:11px; font-size:14px;" onclick="proceedFromScannedQr()">
-            Continue to Pay
-          </button>
+        <div class="gallery-upload-row">
+          <span id="galleryFileName" style="font-size:12px; font-weight:700; color:var(--pp-purple);">
+            Select QR Photo from Gallery
+          </span>
+          <label class="gallery-btn" for="qrGalleryInput">Gallery</label>
+          <input id="qrGalleryInput" type="file" accept="image/*" style="display:none;" onchange="handleGalleryPhoto(event)" />
         </div>
+
+        <div class="form-group">
+          <label class="form-label" for="qrNameInput">QR Name</label>
+          <input id="qrNameInput" class="form-input" type="text" placeholder="Enter or scan QR name" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="qrUpiInput">UPI ID</label>
+          <input id="qrUpiInput" class="form-input" type="text" placeholder="e.g. merchant@okaxis" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="qrAmountInput">Amount (₹)</label>
+          <input id="qrAmountInput" class="form-input" type="number" placeholder="Enter amount" />
+        </div>
+
+        <button class="btn-purple" style="width:100%; padding:11px; font-size:14px;" onclick="proceedToPayFromScan()">
+          Proceed to Pay
+        </button>
       </div>
     </section>
 
-    <!-- UPI PIN MODAL -->
+    <!-- WHITE UPI PIN MODAL -->
     <div id="pinModal" class="pin-modal">
       <div>
         <div class="pin-top-bar">
-          <span style="font-size:13px; font-weight:700;">ENTER 6-DIGIT UPI PIN</span>
-          <span style="font-size:12px; color:#a855f7; cursor:pointer;" onclick="closePinModal()">CANCEL</span>
+          <span style="font-size:13px; font-weight:800;">ENTER 6-DIGIT UPI PIN</span>
+          <span style="font-size:12px; font-weight:700; color:var(--pp-purple); cursor:pointer;" onclick="closePinModal()">CANCEL</span>
         </div>
         <div class="pin-bank-card">
           <div>
             <div style="font-size:13px; font-weight:700;">Punjab National Bank</div>
-            <div style="font-size:11px; color:#94a3b8;">Account **8761</div>
+            <div style="font-size:11px; color:var(--pp-muted);">Account **8761</div>
           </div>
-          <div style="font-weight:800; font-size:14px; color:#a855f7;">UPI</div>
+          <div style="font-weight:800; font-size:14px; color:var(--pp-purple);">UPI</div>
         </div>
       </div>
 
       <div class="pin-display-area">
-        <div id="pinActionDesc" class="pin-action-desc">Enter UPI PIN</div>
+        <div id="pinPromptText" class="pin-action-desc">Enter UPI PIN</div>
         <div class="pin-dots">
           <div class="pin-dot"></div>
           <div class="pin-dot"></div>
@@ -846,7 +960,7 @@
         <button class="key-btn" onclick="pressPin('9')">9</button>
         <button class="key-btn" style="font-size:15px;" onclick="clearPin()">C</button>
         <button class="key-btn" onclick="pressPin('0')">0</button>
-        <button class="key-btn" style="background:#22c55e;" onclick="submitPin()">✓</button>
+        <button class="key-btn" style="background:var(--pp-purple); color:#fff;" onclick="submitPin()">✓</button>
       </div>
     </div>
 
@@ -856,42 +970,69 @@
       <div id="loaderText" style="font-size:14px; font-weight:700;">Processing...</div>
     </div>
 
-    <!-- BALANCE RESULT MODAL -->
+    <!-- BALANCE CHECK SUCCESSFUL VIEW -->
     <section id="balanceModal" class="balance-modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:16px;">Bank Balance</strong>
+        <strong style="font-size:16px;">Balance check successful</strong>
         <button class="btn-purple" onclick="closeBalanceModal()">Done</button>
       </div>
-      <div class="bal-card">
-        <div style="color:var(--pp-green); font-weight:800; font-size:15px;">Balance Fetched Successfully</div>
-        <div id="balAccountLabel" style="font-size:12px; color:var(--pp-muted); margin-top:4px;">Punjab National Bank - 8761</div>
-        <div style="font-size:11px; color:var(--pp-muted); margin-top:16px;">AVAILABLE BALANCE</div>
-        <div id="balValueLabel" class="bal-amount">₹50,000.00</div>
+
+      <div class="bal-success-card">
+        <div class="bal-check-icon">✓</div>
+        <div style="font-size:15px; font-weight:800; color:#111827;">Balance check successful</div>
+        <div id="balAccName" style="font-size:13px; font-weight:600; color:var(--pp-muted); margin-top:4px;">
+          Punjab National Bank - 8761
+        </div>
+        <div style="font-size:11px; font-weight:700; color:var(--pp-muted); margin-top:16px;">Available Balance</div>
+        <div id="balAmountText" class="bal-amount">₹13.79</div>
+      </div>
+
+      <div class="promo-card">
+        <div style="font-size:10px; font-weight:800; color:var(--pp-purple);">PRESENTING</div>
+        <div style="font-size:15px; font-weight:800; margin-top:2px;">PhonePe Invest</div>
+        <div style="font-size:12px; color:var(--pp-muted); margin-top:4px;">
+          Stocks, Mutual Funds, F&amp;O, IPOs, and more.
+        </div>
       </div>
     </section>
 
-    <!-- PAYMENT SUCCESS MODAL -->
+    <!-- PAYMENT SUCCESSFUL VIEW -->
     <section id="paymentModal" class="payment-modal">
-      <div class="pay-banner">
-        <div style="font-size:20px; font-weight:800;">Payment Successful</div>
-        <div id="payTimeText" style="font-size:12px; margin-top:4px; opacity:0.95;"></div>
+      <div class="pay-top-banner">
+        <div class="pay-check-circle">✓</div>
+        <div style="font-size:19px; font-weight:800;">Payment Successful</div>
+        <div id="payDateTime" style="font-size:12px; margin-top:4px; opacity:0.95;"></div>
       </div>
-      <div class="pay-card">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-          <div id="payAvatar" class="avatar-circle" style="background:var(--pp-purple); color:#fff;">QR</div>
+
+      <div class="pay-body-card">
+        <div class="pay-payee-row">
+          <div id="payAvatar" class="pay-avatar">QR</div>
           <div>
-            <div id="payReceiverName" style="font-size:16px; font-weight:800;"></div>
+            <div id="payReceiverName" style="font-size:16px; font-weight:800; color:#111827;"></div>
             <div id="payReceiverUpi" style="font-size:12px; color:var(--pp-muted);"></div>
           </div>
         </div>
-        <div id="payAmountText" class="pay-amt-box">₹0</div>
+
+        <div id="payAmountBox" class="pay-amount-box">₹0</div>
+
+        <div class="pay-actions-row">
+          <button class="pay-action-btn" onclick="showInfo('Split Expense')">Split Expense</button>
+          <button class="pay-action-btn" onclick="showPayDetails()">View Details</button>
+          <button class="pay-action-btn" onclick="showInfo('Share Receipt')">Share Receipt</button>
+        </div>
       </div>
-      <button class="btn-purple" style="width:calc(100% - 32px); margin:0 16px; padding:13px; font-size:15px;" onclick="closePaymentModal()">
+
+      <div class="promo-card" style="margin:0 14px 14px;">
+        <div style="font-size:12px; font-weight:800; color:#111827;">Get Term Life | Save up to ₹46,800 on taxes</div>
+        <div style="font-size:11px; color:var(--pp-muted); margin-top:3px;">Know More &gt;</div>
+      </div>
+
+      <button class="btn-purple" style="width:calc(100% - 28px); margin:0 14px; padding:13px; font-size:15px;" onclick="closePaymentModal()">
         DONE
       </button>
     </section>
 
-    <!-- BOTTOM NAVIGATION BAR -->
+    <!-- BOTTOM NAVIGATION BAR (ONLY CENTER SCAN OPENS CAMERA) -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="screen-home" onclick="switchTab('screen-home')">
         <span>🏠</span>
@@ -901,10 +1042,10 @@
         <span>🔍</span>
         <span>Search</span>
       </button>
-      <div class="scan-center-btn" onclick="openScanCamera('QR Scan')" title="Scan QR">
+      <div class="scan-center-btn" onclick="openScanCamera()" title="Scan">
         ⛶
       </div>
-      <button class="nav-btn" onclick="openSectionMessage('Alerts')">
+      <button class="nav-btn" onclick="showInfo('Alerts')">
         <span>🔔</span>
         <span>Alerts</span>
       </button>
@@ -918,131 +1059,146 @@
   <script>
     const EXACT_PIN = "258080";
     let pinValue = "";
-    let pendingAction = null; // 'balance' or 'pay'
-    let pendingPayload = {};
-    let cameraStream = null;
-    let scanFrameTimer = null;
+    let pendingAction = null;
+    let pendingData = {};
+    let lastReceipt = null;
+    let videoStream = null;
+    let qrScanInterval = null;
 
     function switchTab(screenId) {
-      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
-      const target = document.getElementById(screenId);
-      if (target) target.classList.add("active");
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const el = document.getElementById(screenId);
+      if (el) el.classList.add("active");
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === screenId);
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === screenId);
       });
     }
 
-    function openSectionMessage(title) {
-      alert(title + " section");
+    function showInfo(label) {
+      alert(label);
     }
 
-    function parseQrText(rawText) {
-      let qrName = "";
-      let upiId = "";
-      let amt = "";
-
+    function applyQrPayload(rawText) {
       try {
         if (rawText.toLowerCase().startsWith("upi://")) {
-          const urlObj = new URL(rawText);
-          qrName = decodeURIComponent(urlObj.searchParams.get("pn") || "").trim();
-          upiId = decodeURIComponent(urlObj.searchParams.get("pa") || "").trim();
-          amt = decodeURIComponent(urlObj.searchParams.get("am") || "").trim();
-        } else {
-          qrName = rawText.trim();
+          const url = new URL(rawText);
+          const pn = decodeURIComponent(url.searchParams.get("pn") || "").trim();
+          const pa = decodeURIComponent(url.searchParams.get("pa") || "").trim();
+          const am = decodeURIComponent(url.searchParams.get("am") || "").trim();
+          if (pn) document.getElementById("qrNameInput").value = pn;
+          if (pa) document.getElementById("qrUpiInput").value = pa;
+          if (am) document.getElementById("qrAmountInput").value = am;
+          return;
         }
-      } catch (_) {
-        qrName = rawText.trim();
+      } catch (_) {}
+      if (rawText && !document.getElementById("qrNameInput").value) {
+        document.getElementById("qrNameInput").value = rawText.trim();
       }
-
-      if (qrName) document.getElementById("scannedQrName").value = qrName;
-      if (upiId) document.getElementById("scannedQrUpi").value = upiId;
-      if (amt) document.getElementById("scannedQrAmount").value = amt;
     }
 
-    async function openScanCamera(modeLabel) {
-      document.getElementById("cameraModal").classList.add("active");
-      document.getElementById("cameraStatus").textContent = modeLabel + " - Starting camera...";
+    async function openScanCamera() {
+      document.getElementById("cameraFullscreen").classList.add("active");
+      document.getElementById("cameraHint").textContent = "Starting camera...";
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        document.getElementById("cameraStatus").textContent =
-          "Camera API unavailable here. Enter QR Name & UPI ID below.";
+        document.getElementById("cameraHint").textContent =
+          "Camera not supported here. Use Gallery button or enter QR Name below.";
         return;
       }
 
       try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
+        videoStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: "environment" } }
         });
         const video = document.getElementById("qrVideo");
-        video.srcObject = cameraStream;
-        document.getElementById("cameraStatus").textContent =
-          "Camera active. Point at any QR code to read QR name.";
+        video.srcObject = videoStream;
+        document.getElementById("cameraHint").textContent =
+          "Camera open. Point at QR code or select photo from Gallery.";
 
         if ("BarcodeDetector" in window) {
           const detector = new BarcodeDetector({ formats: ["qr_code"] });
-          scanFrameTimer = setInterval(async () => {
+          qrScanInterval = setInterval(async () => {
             if (video.readyState === video.HAVE_ENOUGH_DATA) {
               try {
-                const codes = await detector.detect(video);
-                if (codes && codes.length > 0 && codes[0].rawValue) {
-                  parseQrText(codes[0].rawValue);
-                  document.getElementById("cameraStatus").textContent =
-                    "QR Detected: " + (document.getElementById("scannedQrName").value || codes[0].rawValue);
+                const results = await detector.detect(video);
+                if (results && results.length > 0 && results[0].rawValue) {
+                  applyQrPayload(results[0].rawValue);
+                  const detectedName = document.getElementById("qrNameInput").value || results[0].rawValue;
+                  document.getElementById("cameraHint").textContent = "Scanned: " + detectedName;
                 }
               } catch (_) {}
             }
           }, 500);
         }
-      } catch (err) {
-        document.getElementById("cameraStatus").textContent =
-          "Camera permission not granted or unavailable. You can type QR Name & UPI ID below.";
+      } catch (_) {
+        document.getElementById("cameraHint").textContent =
+          "Camera permission denied/unavailable. Use Gallery or enter QR details below.";
       }
     }
 
     function closeScanCamera() {
-      if (scanFrameTimer) {
-        clearInterval(scanFrameTimer);
-        scanFrameTimer = null;
+      if (qrScanInterval) {
+        clearInterval(qrScanInterval);
+        qrScanInterval = null;
       }
-      if (cameraStream) {
-        cameraStream.getTracks().forEach((track) => track.stop());
-        cameraStream = null;
+      if (videoStream) {
+        videoStream.getTracks().forEach((t) => t.stop());
+        videoStream = null;
       }
-      document.getElementById("cameraModal").classList.remove("active");
+      document.getElementById("cameraFullscreen").classList.remove("active");
     }
 
-    function proceedFromScannedQr() {
-      const qrName = document.getElementById("scannedQrName").value.trim();
-      const upiId = document.getElementById("scannedQrUpi").value.trim() || "qr@upi";
-      const amount = Number(document.getElementById("scannedQrAmount").value || 0);
+    function handleGalleryPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById("galleryFileName").textContent = file.name;
+
+      const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+      if (cleanTitle && !document.getElementById("qrNameInput").value) {
+        document.getElementById("qrNameInput").value = cleanTitle.toUpperCase();
+      }
+
+      if ("BarcodeDetector" in window && typeof createImageBitmap === "function") {
+        createImageBitmap(file)
+          .then(async (bitmap) => {
+            const detector = new BarcodeDetector({ formats: ["qr_code"] });
+            const codes = await detector.detect(bitmap);
+            if (codes && codes.length > 0 && codes[0].rawValue) {
+              applyQrPayload(codes[0].rawValue);
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
+    function proceedToPayFromScan() {
+      const qrName = document.getElementById("qrNameInput").value.trim();
+      const upiId = document.getElementById("qrUpiInput").value.trim() || "merchant@upi";
+      const amount = Number(document.getElementById("qrAmountInput").value || 0);
 
       if (!qrName) {
-        alert("Please scan a QR code or enter QR Name.");
+        alert("Please enter or scan QR Name");
         return;
       }
       if (!amount || amount <= 0) {
-        alert("Please enter a valid amount.");
+        alert("Please enter valid amount");
         return;
       }
 
       closeScanCamera();
-      startPinFlow("pay", {
-        name: qrName,
-        upi: upiId,
-        amount: amount
-      });
+      startPinFlow("pay", { name: qrName, upi: upiId, amount: amount });
     }
 
-    function startPinFlow(action, payload) {
+    function startPinFlow(action, data) {
       pendingAction = action;
-      pendingPayload = payload;
+      pendingData = data;
       pinValue = "";
-      renderPinDots();
-      document.getElementById("pinActionDesc").textContent =
+      updatePinDots();
+      document.getElementById("pinPromptText").textContent =
         action === "balance"
-          ? "Checking balance for " + payload.accountName
-          : "Paying ₹" + Number(payload.amount).toLocaleString("en-IN") + " to " + payload.name;
+          ? "Check balance for " + data.accountName
+          : "Pay ₹" + Number(data.amount).toLocaleString("en-IN") + " to " + data.name;
       document.getElementById("pinModal").classList.add("active");
     }
 
@@ -1050,56 +1206,53 @@
       document.getElementById("pinModal").classList.remove("active");
     }
 
-    function pressPin(digit) {
+    function pressPin(d) {
       if (pinValue.length < 6) {
-        pinValue += digit;
-        renderPinDots();
+        pinValue += d;
+        updatePinDots();
       }
     }
 
     function clearPin() {
       pinValue = "";
-      renderPinDots();
+      updatePinDots();
     }
 
-    function renderPinDots() {
+    function updatePinDots() {
       const dots = document.querySelectorAll(".pin-dot");
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle("filled", idx < pinValue.length);
-      });
+      dots.forEach((dot, idx) => dot.classList.toggle("filled", idx < pinValue.length));
     }
 
-    function runRoundSpinner(label, doneCallback) {
+    function runRoundLoader(text, callback) {
       const overlay = document.getElementById("loaderOverlay");
-      document.getElementById("loaderText").textContent = label;
+      document.getElementById("loaderText").textContent = text;
       overlay.classList.add("active");
-
       setTimeout(() => {
         overlay.classList.remove("active");
-        if (typeof doneCallback === "function") doneCallback();
+        if (typeof callback === "function") callback();
       }, 2000);
     }
 
     function submitPin() {
       if (pinValue !== EXACT_PIN) {
-        alert("Incorrect UPI PIN");
+        alert("Invalid UPI PIN");
         clearPin();
         return;
       }
 
       const action = pendingAction;
-      const payload = { ...pendingPayload };
+      const data = { ...pendingData };
       closePinModal();
 
       if (action === "balance") {
-        runRoundSpinner("Checking balance...", () => {
-          document.getElementById("balAccountLabel").textContent = payload.accountName;
-          document.getElementById("balValueLabel").textContent = payload.balance;
+        runRoundLoader("Checking balance...", () => {
+          document.getElementById("balAccName").textContent = data.accountName;
+          document.getElementById("balAmountText").textContent = data.balance;
           document.getElementById("balanceModal").classList.add("active");
         });
       } else if (action === "pay") {
-        runRoundSpinner("Processing payment...", () => {
-          completePayment(payload);
+        runRoundLoader("Processing payment...", () => {
+          showPaymentSuccess(data);
         });
       }
     }
@@ -1108,7 +1261,7 @@
       document.getElementById("balanceModal").classList.remove("active");
     }
 
-    function playSuccessChime() {
+    function playChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
@@ -1129,42 +1282,62 @@
       } catch (_) {}
     }
 
-    function completePayment(payload) {
-      const initials = payload.name
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((w) => w[0].toUpperCase())
-        .join("")
-        .slice(0, 2) || "QR";
+    function showPaymentSuccess(data) {
+      const initials =
+        data.name
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => w[0].toUpperCase())
+          .join("")
+          .slice(0, 2) || "QR";
 
       const now = new Date();
-      const timeStr =
-        now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) +
+      const dtText =
+        now.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }) +
         " at " +
         now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
 
+      const formattedAmt = "₹" + Number(data.amount).toLocaleString("en-IN");
+      const utr = "UTR" + String(now.getTime()).slice(-10);
+
+      lastReceipt = { ...data, dtText, formattedAmt, utr };
+
       document.getElementById("payAvatar").textContent = initials;
-      document.getElementById("payReceiverName").textContent = payload.name;
-      document.getElementById("payReceiverUpi").textContent = payload.upi;
-      document.getElementById("payAmountText").textContent = "₹" + Number(payload.amount).toLocaleString("en-IN");
-      document.getElementById("payTimeText").textContent = timeStr;
+      document.getElementById("payReceiverName").textContent = data.name;
+      document.getElementById("payReceiverUpi").textContent = data.upi;
+      document.getElementById("payAmountBox").textContent = formattedAmt;
+      document.getElementById("payDateTime").textContent = dtText;
 
-      const emptyMsg = document.getElementById("emptyHistoryMsg");
-      if (emptyMsg) emptyMsg.remove();
+      const emptyEl = document.getElementById("emptyHistoryNote");
+      if (emptyEl) emptyEl.remove();
 
-      const row = document.createElement("div");
-      row.className = "account-row";
-      row.innerHTML = `
+      const item = document.createElement("div");
+      item.className = "account-row";
+      item.innerHTML = `
         <div>
-          <div style="font-weight:700; font-size:13px;">${payload.name}</div>
-          <div style="font-size:11px; color:var(--pp-muted);">${payload.upi} • ${timeStr}</div>
+          <div style="font-weight:700; font-size:13px;">${data.name}</div>
+          <div style="font-size:11px; color:var(--pp-muted);">${data.upi} • ${dtText}</div>
         </div>
-        <div style="font-weight:800; font-size:14px;">₹${Number(payload.amount).toLocaleString("en-IN")}</div>
+        <div style="font-weight:800; font-size:14px;">${formattedAmt}</div>
       `;
-      document.getElementById("historyList").prepend(row);
+      document.getElementById("historyList").prepend(item);
 
       document.getElementById("paymentModal").classList.add("active");
-      playSuccessChime();
+      playChime();
+    }
+
+    function showPayDetails() {
+      if (!lastReceipt) return;
+      alert(
+        "Paid to: " +
+          lastReceipt.name +
+          "\nUPI ID: " +
+          lastReceipt.upi +
+          "\nAmount: " +
+          lastReceipt.formattedAmt +
+          "\nDebited from: Punjab National Bank - 8761\nUTR: " +
+          lastReceipt.utr
+      );
     }
 
     function closePaymentModal() {
