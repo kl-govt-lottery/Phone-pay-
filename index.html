@@ -114,11 +114,16 @@
     .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 320px; margin: 0 auto; width: 100%; }
     .key-btn { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 50%; width: 64px; height: 64px; margin: 0 auto; font-size: 21px; font-weight: 700; color: #111827; cursor: pointer; }
 
-    /* 2-SECOND ROUND CIRCLE SPINNER OVERLAY */
-    .loader-overlay { display: none; position: fixed; inset: 0; background: rgba(255, 255, 255, 0.96); z-index: 110; flex-direction: column; align-items: center; justify-content: center; color: #111827; gap: 14px; }
+    /* CONNECTING SECURELY & PROCESSING OVERLAY */
+    .loader-overlay { display: none; position: fixed; inset: 0; background: #ffffff; z-index: 110; flex-direction: column; align-items: center; justify-content: space-between; color: #111827; padding: 48px 24px 36px; }
     .loader-overlay.active { display: flex; }
-    .round-spinner { width: 64px; height: 64px; border: 5px solid #e5e7eb; border-top: 5px solid var(--pp-green); border-right: 5px solid var(--pp-purple); border-radius: 50%; animation: spinCircle 0.75s linear infinite; }
+    .loader-center-group { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .connecting-pill-track { width: 118px; height: 34px; border-radius: 999px; background: #f3ebff; padding: 4px; display: flex; align-items: center; overflow: hidden; box-shadow: inset 0 0 0 1px #e9d5ff; }
+    .connecting-pill-slider { width: 52px; height: 26px; border-radius: 999px; background: linear-gradient(90deg, #7c3aed 0%, #5f259f 100%); animation: pillSlide 1.05s ease-in-out infinite alternate; }
+    @keyframes pillSlide { from { transform: translateX(0); } to { transform: translateX(58px); } }
+    .round-spinner { width: 58px; height: 58px; border: 5px solid #e5e7eb; border-top: 5px solid var(--pp-green); border-right: 5px solid var(--pp-purple); border-radius: 50%; animation: spinCircle 0.75s linear infinite; }
     @keyframes spinCircle { to { transform: rotate(360deg); } }
+    .connecting-note { font-size: 11px; color: #6b7280; text-align: center; }
 
     /* BALANCE CHECK SUCCESSFUL VIEW */
     .balance-modal { display: none; position: fixed; inset: 0; background: #f3f4f8; z-index: 95; padding: 16px; overflow-y: auto; }
@@ -131,24 +136,31 @@
     /* PAYMENT SUCCESSFUL VIEW */
     .payment-modal { display: none; position: fixed; inset: 0; background: #eceef4; z-index: 98; overflow-y: auto; padding-bottom: 24px; }
     .payment-modal.active { display: block; }
-    .pay-top-banner { background: linear-gradient(180deg, #00b259 0%, #00944a 100%); color: #ffffff; padding: 14px 16px 32px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .pay-top-banner { background: linear-gradient(180deg, #009e4f 0%, #008240 100%); color: #ffffff; padding: 14px 16px 34px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
     .pay-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .pay-icon-btn { background: transparent; border: none; color: #ffffff; font-size: 20px; font-weight: 700; cursor: pointer; padding: 4px 8px; }
-    .pay-check-circle { width: 44px; height: 44px; border-radius: 50%; background: #ffffff; color: #009e4f; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14); }
-    .pay-check-circle svg { width: 24px; height: 24px; display: block; }
-    .pay-status-title { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
-    .pay-status-time { font-size: 12px; margin-top: 4px; opacity: 0.95; }
+    .pay-check-circle { width: 46px; height: 46px; border-radius: 50%; background: #ffffff; color: #008e46; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); transform: scale(0.88); transition: transform 0.28s cubic-bezier(0.2, 1.3, 0.4, 1); }
+    .pay-check-circle.pop { transform: scale(1); }
+    .pay-check-circle svg { width: 25px; height: 25px; display: block; }
+    .pay-status-title { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+    .pay-status-time { font-size: 12px; margin-top: 4px; opacity: 0.96; }
     .pay-body-card { background: #ffffff; margin: -18px 12px 10px; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06); }
     .pay-paid-to-label { font-size: 11px; font-weight: 700; color: #6b7280; margin-bottom: 8px; }
     .pay-payee-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .pay-payee-left { display: flex; align-items: center; gap: 11px; }
-    .pay-avatar { width: 42px; height: 42px; border-radius: 50%; background: #5f259f; color: #ffffff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .pay-amount-right { font-size: 20px; font-weight: 800; color: #111827; white-space: nowrap; }
+    .pay-avatar { width: 42px; height: 42px; border-radius: 50%; background: #bbf7d0; color: #065f46; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pay-amount-right { font-size: 21px; font-weight: 800; color: #111827; white-space: nowrap; }
     .pay-meta-box { border-top: 1px solid #f1f5f9; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #374151; }
     .pay-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .pay-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .pay-action-btn { background: #f5f3ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 9px 6px; font-size: 11px; font-weight: 700; color: #5f259f; cursor: pointer; }
-    .pay-promo-card { background: #ffffff; margin: 0 12px 12px; border-radius: 14px; padding: 13px 14px; box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04); display: flex; align-items: center; justify-content: space-between; }
+    .pay-promo-card { background: #ffffff; margin: 0 12px 12px; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 12px rgba(17, 24, 39, 0.06); border: 1px solid #e5e7eb; cursor: pointer; }
+    .pay-ad-hero { padding: 14px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pay-ad-tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); margin-bottom: 5px; }
+    .pay-ad-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .pay-ad-sub { font-size: 11px; opacity: 0.92; margin-top: 3px; }
+    .pay-ad-cta { background: #ffffff; color: #111827; font-size: 11px; font-weight: 800; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
+    .pay-ad-footer { padding: 8px 14px; background: #fafafa; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: #6b7280; }
     .pay-done-btn { width: calc(100% - 24px); margin: 4px 12px 0; padding: 13px; border: none; border-radius: 12px; background: #5f259f; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; }
 
     /* Bottom Navigation */
@@ -534,10 +546,16 @@
       </div>
     </div>
 
-    <!-- 2-SECOND ROUND CIRCLE SPINNER OVERLAY -->
+    <!-- CONNECTING SECURELY & PROCESSING OVERLAY -->
     <div id="loaderOverlay" class="loader-overlay">
-      <div class="round-spinner"></div>
-      <div id="loaderText" style="font-size:14px; font-weight:700;">Processing payment...</div>
+      <div class="loader-center-group">
+        <div id="connectingPillVisual" class="connecting-pill-track">
+          <div class="connecting-pill-slider"></div>
+        </div>
+        <div id="roundSpinnerVisual" class="round-spinner" style="display:none;"></div>
+        <div id="loaderText" style="font-size:15px; font-weight:700; color:#1f2937;">Connecting Securely</div>
+      </div>
+      <div id="loaderNote" class="connecting-note">Note: Do not press back or close the app</div>
     </div>
 
     <!-- BALANCE CHECK SUCCESSFUL VIEW -->
@@ -572,7 +590,7 @@
           <span style="font-size:13px; font-weight:700; opacity:0.95;">Transaction Receipt</span>
           <button class="pay-icon-btn" onclick="showInfo('PhonePe Help & Support')">?</button>
         </div>
-        <div class="pay-check-circle" aria-hidden="true">
+        <div id="payCheckCircle" class="pay-check-circle" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
@@ -608,12 +626,19 @@
           <button class="pay-action-btn" onclick="showInfo('Share Receipt')">Share Receipt</button>
         </div>
       </div>
-      <div class="pay-promo-card" onclick="showInfo('Get Term Life | Save up to ₹46,800 on taxes')">
-        <div>
-          <div style="font-size:12px; font-weight:800; color:#111827;">Get Term Life | Save up to ₹46,800 on taxes</div>
-          <div style="font-size:11px; color:#6b7280; margin-top:2px;">Know More</div>
+      <div id="payRandomAdCard" class="pay-promo-card" onclick="handleRandomAdClick()">
+        <div id="payAdHero" class="pay-ad-hero" style="background: linear-gradient(135deg, #3b0764 0%, #6d28d9 65%, #9333ea 100%);">
+          <div>
+            <span id="payAdTag" class="pay-ad-tag">SHARE.MARKET</span>
+            <div id="payAdTitle" class="pay-ad-title">FOMO of IPOs? No more.</div>
+            <div id="payAdSub" class="pay-ad-sub">Invest in stocks, IPOs &amp; mutual funds easily</div>
+          </div>
+          <span id="payAdCta" class="pay-ad-cta">Apply easily ›</span>
         </div>
-        <span style="font-size:16px; color:#5f259f; font-weight:800;">›</span>
+        <div class="pay-ad-footer">
+          <span id="payAdDisclaimer">Investments in securities market are subject to market risks.</span>
+          <strong style="color:#5f259f;">SPONSORED</strong>
+        </div>
       </div>
       <button class="pay-done-btn" onclick="closePaymentModal()">DONE</button>
     </section>
@@ -652,6 +677,42 @@
     let videoStream = null;
     let qrScanInterval = null;
     let selectedSimOperator = "Jio";
+    let activeRandomAd = null;
+
+    const RANDOM_PAYMENT_ADS = [
+      {
+        tag: "SHARE.MARKET • A PHONEPE PRODUCT",
+        title: "FOMO of IPOs? No more.",
+        sub: "Apply for upcoming IPOs & track live allotments",
+        cta: "Apply easily ›",
+        gradient: "linear-gradient(135deg, #3b0764 0%, #6d28d9 65%, #9333ea 100%)",
+        disclaimer: "Investments in securities market are subject to market risks."
+      },
+      {
+        tag: "24K DIGITAL GOLD",
+        title: "Start 24K Gold savings from ₹10",
+        sub: "99.95% pure gold stored in insured vaults",
+        cta: "Buy Gold ›",
+        gradient: "linear-gradient(135deg, #451a03 0%, #92400e 60%, #d97706 100%)",
+        disclaimer: "Digital Gold prices fluctuate with live bullion rates."
+      },
+      {
+        tag: "TERM LIFE PROTECTION",
+        title: "Get Term Life | Save up to ₹46,800",
+        sub: "High cover at affordable monthly premiums",
+        cta: "Know More ›",
+        gradient: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 65%, #6366f1 100%)",
+        disclaimer: "Tax benefits are subject to prevailing income tax laws."
+      },
+      {
+        tag: "INSTANT PERSONAL LOAN",
+        title: "Pre-approved credit up to ₹5,00,000",
+        sub: "100% digital process with quick bank transfer",
+        cta: "Check Offer ›",
+        gradient: "linear-gradient(135deg, #064e3b 0%, #047857 65%, #10b981 100%)",
+        disclaimer: "Loan approval is subject to lender eligibility & terms."
+      }
+    ];
 
     const SAMPLE_CONTACTS = {
       "9876543210": "Rajesh Kumar",
@@ -1026,14 +1087,24 @@
       dots.forEach((dot, idx) => dot.classList.toggle("filled", idx < pinValue.length));
     }
 
-    function runRoundLoader(text, callback) {
+    function runRoundLoader(text, callback, options = {}) {
       const overlay = document.getElementById("loaderOverlay");
+      const pillEl = document.getElementById("connectingPillVisual");
+      const spinnerEl = document.getElementById("roundSpinnerVisual");
+      const noteEl = document.getElementById("loaderNote");
+      const useConnectingStyle = Boolean(options.connectingStyle);
+      const duration = options.duration || 1400;
+
       document.getElementById("loaderText").textContent = text;
+      pillEl.style.display = useConnectingStyle ? "flex" : "none";
+      spinnerEl.style.display = useConnectingStyle ? "none" : "block";
+      noteEl.style.visibility = useConnectingStyle ? "visible" : "hidden";
+
       overlay.classList.add("active");
       setTimeout(() => {
         overlay.classList.remove("active");
         if (typeof callback === "function") callback();
-      }, 2000);
+      }, duration);
     }
 
     function submitPin() {
@@ -1050,11 +1121,11 @@
           document.getElementById("balAccName").textContent = data.accountName;
           document.getElementById("balAmountText").textContent = data.balance;
           document.getElementById("balanceModal").classList.add("active");
-        });
+        }, { connectingStyle: false, duration: 1500 });
       } else if (action === "pay") {
-        runRoundLoader("Processing payment...", () => {
+        runRoundLoader("Connecting Securely", () => {
           showPaymentSuccess(data);
-        });
+        }, { connectingStyle: true, duration: 1350 });
       }
     }
 
@@ -1068,32 +1139,63 @@
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
 
-        // Crisp PhonePe-style harmonic confirmation chime (E5 -> B5 -> E6 with warm fifth)
-        const steps = [
-          { time: 0.0, freqs: [659.25, 1318.51], dur: 0.16, peak: 0.18 },
-          { time: 0.11, freqs: [987.77, 1975.53], dur: 0.42, peak: 0.22 }
+        // PhonePe-style rising 3-note chime (C6 -> G6 -> C7) matching video success tone
+        const notes = [
+          { time: 0.0, freq: 1046.5, dur: 0.14, peak: 0.2 },
+          { time: 0.11, freq: 1567.98, dur: 0.16, peak: 0.22 },
+          { time: 0.23, freq: 2093.0, dur: 0.45, peak: 0.24 }
         ];
 
-        steps.forEach((step) => {
-          step.freqs.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = idx === 0 ? "triangle" : "sine";
-            const start = now + step.time;
-            const vol = idx === 0 ? step.peak : step.peak * 0.28;
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const overtone = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const overGain = ctx.createGain();
+          const start = now + n.time;
 
-            osc.frequency.setValueAtTime(freq, start);
-            gain.gain.setValueAtTime(0.0001, start);
-            gain.gain.linearRampToValueAtTime(vol, start + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + step.dur);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, start);
 
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + step.dur + 0.02);
-          });
+          overtone.type = "triangle";
+          overtone.frequency.setValueAtTime(n.freq * 1.5, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(n.peak, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
+
+          overGain.gain.setValueAtTime(0.0001, start);
+          overGain.gain.linearRampToValueAtTime(n.peak * 0.18, start + 0.012);
+          overGain.gain.exponentialRampToValueAtTime(0.0001, start + n.dur * 0.75);
+
+          osc.connect(gain);
+          overtone.connect(overGain);
+          gain.connect(ctx.destination);
+          overGain.connect(ctx.destination);
+
+          osc.start(start);
+          overtone.start(start);
+          osc.stop(start + n.dur + 0.02);
+          overtone.stop(start + n.dur + 0.02);
         });
       } catch (_) {}
+    }
+
+    function applyRandomPaymentAd() {
+      const idx = Math.floor(Math.random() * RANDOM_PAYMENT_ADS.length);
+      const ad = RANDOM_PAYMENT_ADS[idx];
+      activeRandomAd = ad;
+      document.getElementById("payAdHero").style.background = ad.gradient;
+      document.getElementById("payAdTag").textContent = ad.tag;
+      document.getElementById("payAdTitle").textContent = ad.title;
+      document.getElementById("payAdSub").textContent = ad.sub;
+      document.getElementById("payAdCta").textContent = ad.cta;
+      document.getElementById("payAdDisclaimer").textContent = ad.disclaimer;
+    }
+
+    function handleRandomAdClick() {
+      if (activeRandomAd) {
+        showInfo(activeRandomAd.title);
+      }
     }
 
     function showPaymentSuccess(data) {
@@ -1101,7 +1203,7 @@
       const bankAccount = data.bankAccount || DEFAULT_BANK;
       const now = new Date();
       const dtText =
-        now.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }) +
+        now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) +
         " at " +
         now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
       const formattedAmt = "₹" + Number(data.amount).toLocaleString("en-IN");
@@ -1115,6 +1217,7 @@
       document.getElementById("payDebitedBank").textContent = bankAccount;
       document.getElementById("payDateTime").textContent = dtText;
       document.getElementById("payUtrText").textContent = utr;
+      applyRandomPaymentAd();
 
       const emptyEl = document.getElementById("emptyHistoryNote");
       if (emptyEl) emptyEl.remove();
@@ -1129,7 +1232,13 @@
         <div style="font-weight:800; font-size:14px;">${formattedAmt}</div>
       `;
       document.getElementById("historyList").prepend(item);
+
+      const checkCircle = document.getElementById("payCheckCircle");
+      checkCircle.classList.remove("pop");
       document.getElementById("paymentModal").classList.add("active");
+      requestAnimationFrame(() => {
+        checkCircle.classList.add("pop");
+      });
       playChime();
     }
 
