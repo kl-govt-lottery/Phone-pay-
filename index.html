@@ -274,24 +274,18 @@
       background: #000000;
       color: #ffffff;
       z-index: 90;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
+      overflow: hidden;
     }
 
     .camera-fullscreen.active {
-      display: flex;
+      display: block;
     }
 
     .camera-live-area {
       position: relative;
       width: 100%;
-      min-height: 56vh;
-      flex: 1;
+      height: 100vh;
       background: #05070c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
     }
 
@@ -305,7 +299,7 @@
 
     .camera-hud-top {
       position: relative;
-      z-index: 2;
+      z-index: 5;
       width: 100%;
       padding: 14px 16px;
       display: flex;
@@ -314,60 +308,72 @@
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
     }
 
+    /* Exact Center 4-Corner Illuminated Light */
     .camera-reticle {
-      position: relative;
-      z-index: 2;
-      width: 220px;
-      height: 220px;
-      border: 2.5px solid #c084fc;
-      border-radius: 20px;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.38);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 224px;
+      height: 224px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.36);
       pointer-events: none;
     }
 
-    .camera-bottom-sheet {
-      position: relative;
-      z-index: 3;
-      background: #ffffff;
+    .corner-light {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: #e9d5ff;
+      border-style: solid;
+      filter: drop-shadow(0 0 8px #c084fc) drop-shadow(0 0 14px #a855f7);
+    }
+
+    .corner-light.tl {
+      top: 0;
+      left: 0;
+      border-width: 4px 0 0 4px;
+      border-top-left-radius: 14px;
+    }
+
+    .corner-light.tr {
+      top: 0;
+      right: 0;
+      border-width: 4px 4px 0 0;
+      border-top-right-radius: 14px;
+    }
+
+    .corner-light.bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 4px 4px;
+      border-bottom-left-radius: 14px;
+    }
+
+    .corner-light.br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 4px 4px 0;
+      border-bottom-right-radius: 14px;
+    }
+
+    /* Elevated Pay Panel Without Extra Text Below */
+    .camera-bottom-panel {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 28px;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.96);
       color: var(--pp-text);
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 14px 16px 20px;
-    }
-
-    .gallery-upload-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: var(--pp-purple-light);
-      border-radius: 12px;
-    }
-
-    .gallery-btn {
-      background: #ffffff;
-      color: var(--pp-purple);
-      border: 1px solid var(--pp-purple);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      border-radius: 20px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     .form-group {
       margin-bottom: 9px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 11px;
-      color: var(--pp-muted);
-      margin-bottom: 4px;
-      font-weight: 700;
     }
 
     .form-input {
@@ -379,6 +385,14 @@
       color: #111827;
       font-size: 13px;
       outline: none;
+    }
+
+    .pay-submit-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 4px;
+      font-size: 14px;
+      border-radius: 12px;
     }
 
     /* WHITE UPI PIN MODAL */
@@ -832,7 +846,6 @@
     <main id="screen-balance" class="screen">
       <div class="card">
         <div class="section-title">Check Balance</div>
-
         <div class="account-row">
           <div class="account-left">
             <div class="account-badge">PNB</div>
@@ -845,7 +858,6 @@
             Check
           </button>
         </div>
-
         <div class="account-row">
           <div class="account-left">
             <div class="account-badge">W</div>
@@ -877,46 +889,34 @@
     <section id="cameraFullscreen" class="camera-fullscreen">
       <div class="camera-live-area">
         <video id="qrVideo" autoplay playsinline muted></video>
-
         <div class="camera-hud-top">
           <strong style="font-size:15px;">Scan QR Code</strong>
           <button class="btn-purple" style="padding:6px 12px;" onclick="closeScanCamera()">Close</button>
         </div>
 
-        <div class="camera-reticle"></div>
-      </div>
-
-      <div class="camera-bottom-sheet">
-        <div id="cameraHint" style="font-size:11px; color:var(--pp-muted); margin-bottom:8px;">
-          Point camera at QR code or select QR photo from gallery below.
+        <!-- Center 4-Corner Light -->
+        <div class="camera-reticle" aria-hidden="true">
+          <span class="corner-light tl"></span>
+          <span class="corner-light tr"></span>
+          <span class="corner-light bl"></span>
+          <span class="corner-light br"></span>
         </div>
 
-        <div class="gallery-upload-row">
-          <span id="galleryFileName" style="font-size:12px; font-weight:700; color:var(--pp-purple);">
-            Select QR Photo from Gallery
-          </span>
-          <label class="gallery-btn" for="qrGalleryInput">Gallery</label>
-          <input id="qrGalleryInput" type="file" accept="image/*" style="display:none;" onchange="handleGalleryPhoto(event)" />
+        <!-- Elevated Inputs & Pay Button (No Extra Text Below) -->
+        <div class="camera-bottom-panel">
+          <div class="form-group">
+            <input id="qrNameInput" class="form-input" type="text" placeholder="QR Name" />
+          </div>
+          <div class="form-group">
+            <input id="qrUpiInput" class="form-input" type="text" placeholder="UPI ID (e.g. merchant@okaxis)" />
+          </div>
+          <div class="form-group">
+            <input id="qrAmountInput" class="form-input" type="number" placeholder="Amount (₹)" />
+          </div>
+          <button class="btn-purple pay-submit-btn" onclick="proceedToPayFromScan()">
+            Proceed to Pay
+          </button>
         </div>
-
-        <div class="form-group">
-          <label class="form-label" for="qrNameInput">QR Name</label>
-          <input id="qrNameInput" class="form-input" type="text" placeholder="Enter or scan QR name" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="qrUpiInput">UPI ID</label>
-          <input id="qrUpiInput" class="form-input" type="text" placeholder="e.g. merchant@okaxis" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="qrAmountInput">Amount (₹)</label>
-          <input id="qrAmountInput" class="form-input" type="number" placeholder="Enter amount" />
-        </div>
-
-        <button class="btn-purple" style="width:100%; padding:11px; font-size:14px;" onclick="proceedToPayFromScan()">
-          Proceed to Pay
-        </button>
       </div>
     </section>
 
@@ -1069,7 +1069,6 @@
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       const el = document.getElementById(screenId);
       if (el) el.classList.add("active");
-
       document.querySelectorAll(".nav-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-tab") === screenId);
       });
@@ -1099,11 +1098,11 @@
 
     async function openScanCamera() {
       document.getElementById("cameraFullscreen").classList.add("active");
-      document.getElementById("cameraHint").textContent = "Starting camera...";
+      const hintEl = document.getElementById("cameraHint");
+      if (hintEl) hintEl.textContent = "Starting camera...";
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        document.getElementById("cameraHint").textContent =
-          "Camera not supported here. Use Gallery button or enter QR Name below.";
+        if (hintEl) hintEl.textContent = "Camera not supported here. Enter QR Name below.";
         return;
       }
 
@@ -1113,8 +1112,7 @@
         });
         const video = document.getElementById("qrVideo");
         video.srcObject = videoStream;
-        document.getElementById("cameraHint").textContent =
-          "Camera open. Point at QR code or select photo from Gallery.";
+        if (hintEl) hintEl.textContent = "Camera open. Point at QR code.";
 
         if ("BarcodeDetector" in window) {
           const detector = new BarcodeDetector({ formats: ["qr_code"] });
@@ -1125,15 +1123,14 @@
                 if (results && results.length > 0 && results[0].rawValue) {
                   applyQrPayload(results[0].rawValue);
                   const detectedName = document.getElementById("qrNameInput").value || results[0].rawValue;
-                  document.getElementById("cameraHint").textContent = "Scanned: " + detectedName;
+                  if (hintEl) hintEl.textContent = "Scanned: " + detectedName;
                 }
               } catch (_) {}
             }
           }, 500);
         }
       } catch (_) {
-        document.getElementById("cameraHint").textContent =
-          "Camera permission denied/unavailable. Use Gallery or enter QR details below.";
+        if (hintEl) hintEl.textContent = "Camera permission denied/unavailable. Enter QR details below.";
       }
     }
 
@@ -1152,13 +1149,12 @@
     function handleGalleryPhoto(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      document.getElementById("galleryFileName").textContent = file.name;
-
+      const fileNameEl = document.getElementById("galleryFileName");
+      if (fileNameEl) fileNameEl.textContent = file.name;
       const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
       if (cleanTitle && !document.getElementById("qrNameInput").value) {
         document.getElementById("qrNameInput").value = cleanTitle.toUpperCase();
       }
-
       if ("BarcodeDetector" in window && typeof createImageBitmap === "function") {
         createImageBitmap(file)
           .then(async (bitmap) => {
@@ -1176,7 +1172,6 @@
       const qrName = document.getElementById("qrNameInput").value.trim();
       const upiId = document.getElementById("qrUpiInput").value.trim() || "merchant@upi";
       const amount = Number(document.getElementById("qrAmountInput").value || 0);
-
       if (!qrName) {
         alert("Please enter or scan QR Name");
         return;
@@ -1185,7 +1180,6 @@
         alert("Please enter valid amount");
         return;
       }
-
       closeScanCamera();
       startPinFlow("pay", { name: qrName, upi: upiId, amount: amount });
     }
@@ -1239,11 +1233,9 @@
         clearPin();
         return;
       }
-
       const action = pendingAction;
       const data = { ...pendingData };
       closePinModal();
-
       if (action === "balance") {
         runRoundLoader("Checking balance...", () => {
           document.getElementById("balAccName").textContent = data.accountName;
