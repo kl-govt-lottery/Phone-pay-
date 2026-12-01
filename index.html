@@ -361,8 +361,23 @@
       position: absolute;
       left: 18px;
       right: 18px;
-      bottom: 48px;
+      bottom: 52px;
       z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scan-gallery-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 14px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .scan-green-continue-btn {
@@ -502,7 +517,7 @@
     }
 
     .green-pay-action-wrap {
-      margin: 18px 14px 0;
+      margin: 22px 14px 0;
     }
 
     .green-pay-btn {
@@ -612,7 +627,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       z-index: 110;
       flex-direction: column;
       align-items: center;
@@ -694,15 +709,15 @@
       margin-top: 12px;
     }
 
-    /* PAYMENT SUCCESSFUL VIEW */
+    /* PAYMENT SUCCESSFUL VIEW (MATCHING REFERENCE SCREENSHOT LAYOUT) */
     .payment-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: #f3f4f8;
+      background: #eceef4;
       z-index: 98;
       overflow-y: auto;
-      padding-bottom: 28px;
+      padding-bottom: 24px;
     }
 
     .payment-modal.active {
@@ -710,65 +725,123 @@
     }
 
     .pay-top-banner {
-      background: linear-gradient(135deg, #00b85c 0%, #008c45 100%);
+      background: linear-gradient(180deg, #00b259 0%, #00944a 100%);
       color: #ffffff;
-      padding: 28px 18px 24px;
+      padding: 14px 16px 32px;
       text-align: center;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .pay-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pay-icon-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
     }
 
     .pay-check-circle {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #ffffff;
-      color: var(--pp-green);
-      font-size: 24px;
+      color: #009e4f;
+      font-size: 22px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .pay-status-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .pay-status-time {
+      font-size: 12px;
+      margin-top: 4px;
+      opacity: 0.95;
     }
 
     .pay-body-card {
       background: #ffffff;
-      margin: -12px 14px 12px;
+      margin: -18px 12px 10px;
       border-radius: 16px;
       padding: 16px;
-      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+    }
+
+    .pay-paid-to-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 8px;
     }
 
     .pay-payee-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 14px;
     }
 
+    .pay-payee-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
     .pay-avatar {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: var(--pp-purple);
+      background: #5f259f;
       color: #ffffff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .pay-amount-box {
-      text-align: center;
-      padding: 14px 0;
-      border-top: 1px dashed #cbd5e1;
-      border-bottom: 1px dashed #cbd5e1;
-      font-size: 30px;
-      font-weight: 900;
+    .pay-amount-right {
+      font-size: 20px;
+      font-weight: 800;
       color: #111827;
+      white-space: nowrap;
+    }
+
+    .pay-meta-box {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .pay-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .pay-actions-row {
@@ -779,13 +852,37 @@
     }
 
     .pay-action-btn {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
+      background: #f5f3ff;
+      border: 1px solid #e9d5ff;
       border-radius: 10px;
       padding: 9px 6px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--pp-purple);
+      color: #5f259f;
+      cursor: pointer;
+    }
+
+    .pay-promo-card {
+      background: #ffffff;
+      margin: 0 12px 12px;
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pay-done-btn {
+      width: calc(100% - 24px);
+      margin: 4px 12px 0;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #5f259f;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -1008,7 +1105,7 @@
       </div>
     </main>
 
-    <!-- FULL-SCREEN CAMERA SCANNER (CENTER 4-CORNER LIGHT, NO QR DETAILS BELOW) -->
+    <!-- FULL-SCREEN CAMERA SCANNER (CENTER 4-CORNER LIGHT + GALLERY OPTION) -->
     <section id="cameraFullscreen" class="camera-fullscreen">
       <div class="camera-live-area">
         <video id="qrVideo" autoplay playsinline muted></video>
@@ -1024,7 +1121,18 @@
           <span class="corner-light br"></span>
         </div>
 
+        <input
+          id="galleryPhotoInput"
+          type="file"
+          accept="image/*"
+          style="display:none;"
+          onchange="handleGalleryPhoto(event)"
+        />
+
         <div class="scan-continue-wrap">
+          <button class="scan-gallery-btn" onclick="document.getElementById('galleryPhotoInput').click()">
+            🖼️ Select from Gallery
+          </button>
           <button class="scan-green-continue-btn" onclick="openGreenPayScreen()">
             Enter Amount &amp; Pay
           </button>
@@ -1177,21 +1285,41 @@
     <!-- PAYMENT SUCCESSFUL VIEW -->
     <section id="paymentModal" class="payment-modal">
       <div class="pay-top-banner">
+        <div class="pay-top-bar">
+          <button class="pay-icon-btn" onclick="closePaymentModal()">←</button>
+          <span style="font-size:13px; font-weight:700; opacity:0.95;">Transaction Receipt</span>
+          <button class="pay-icon-btn" onclick="showInfo('PhonePe Help & Support')">?</button>
+        </div>
+
         <div class="pay-check-circle">✓</div>
-        <div style="font-size:19px; font-weight:800;">Payment Successful</div>
-        <div id="payDateTime" style="font-size:12px; margin-top:4px; opacity:0.95;"></div>
+        <div class="pay-status-title">Payment Successful</div>
+        <div id="payDateTime" class="pay-status-time"></div>
       </div>
 
       <div class="pay-body-card">
+        <div class="pay-paid-to-label">Paid to</div>
+
         <div class="pay-payee-row">
-          <div id="payAvatar" class="pay-avatar">SK</div>
-          <div>
-            <div id="payReceiverName" style="font-size:16px; font-weight:800; color:#111827;"></div>
-            <div id="payReceiverUpi" style="font-size:12px; color:var(--pp-muted);"></div>
+          <div class="pay-payee-left">
+            <div id="payAvatar" class="pay-avatar">SK</div>
+            <div>
+              <div id="payReceiverName" style="font-size:15px; font-weight:800; color:#111827;"></div>
+              <div id="payReceiverUpi" style="font-size:12px; color:#6b7280; margin-top:2px;"></div>
+            </div>
           </div>
+          <div id="payAmountBox" class="pay-amount-right">₹0</div>
         </div>
 
-        <div id="payAmountBox" class="pay-amount-box">₹0</div>
+        <div class="pay-meta-box">
+          <div class="pay-meta-row">
+            <span style="color:#6b7280;">Debited from</span>
+            <span style="font-weight:700; color:#111827;">Punjab National Bank - 8761</span>
+          </div>
+          <div class="pay-meta-row">
+            <span style="color:#6b7280;">UTR No.</span>
+            <span id="payUtrText" style="font-weight:700; color:#111827;"></span>
+          </div>
+        </div>
 
         <div class="pay-actions-row">
           <button class="pay-action-btn" onclick="showInfo('Split Expense')">Split Expense</button>
@@ -1200,12 +1328,15 @@
         </div>
       </div>
 
-      <div class="promo-card" style="margin:0 14px 14px;">
-        <div style="font-size:12px; font-weight:800; color:#111827;">Get Term Life | Save up to ₹46,800 on taxes</div>
-        <div style="font-size:11px; color:var(--pp-muted); margin-top:3px;">Know More &gt;</div>
+      <div class="pay-promo-card" onclick="showInfo('Get Term Life | Save up to ₹46,800 on taxes')">
+        <div>
+          <div style="font-size:12px; font-weight:800; color:#111827;">Get Term Life | Save up to ₹46,800 on taxes</div>
+          <div style="font-size:11px; color:#6b7280; margin-top:2px;">Know More</div>
+        </div>
+        <span style="font-size:16px; color:#5f259f; font-weight:800;">›</span>
       </div>
 
-      <button class="btn-purple" style="width:calc(100% - 28px); margin:0 14px; padding:13px; font-size:15px;" onclick="closePaymentModal()">
+      <button class="pay-done-btn" onclick="closePaymentModal()">
         DONE
       </button>
     </section>
@@ -1351,6 +1482,31 @@
       document.getElementById("cameraFullscreen").classList.remove("active");
     }
 
+    async function handleGalleryPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+      if (cleanTitle) {
+        document.getElementById("qrNameInput").value = cleanTitle;
+        syncGreenMerchantPreview();
+      }
+
+      if ("BarcodeDetector" in window && typeof createImageBitmap === "function") {
+        try {
+          const bitmap = await createImageBitmap(file);
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const codes = await detector.detect(bitmap);
+          if (codes && codes.length > 0 && codes[0].rawValue) {
+            applyQrPayload(codes[0].rawValue);
+          }
+        } catch (_) {}
+      }
+
+      event.target.value = "";
+      openGreenPayScreen();
+    }
+
     function openGreenPayScreen() {
       stopCameraStreamOnly();
       document.getElementById("cameraFullscreen").classList.remove("active");
@@ -1488,7 +1644,7 @@
         now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
 
       const formattedAmt = "₹" + Number(data.amount).toLocaleString("en-IN");
-      const utr = "UTR" + String(now.getTime()).slice(-10);
+      const utr = String(now.getTime()).slice(-12);
 
       lastReceipt = { ...data, dtText, formattedAmt, utr };
 
@@ -1497,6 +1653,7 @@
       document.getElementById("payReceiverUpi").textContent = data.upi;
       document.getElementById("payAmountBox").textContent = formattedAmt;
       document.getElementById("payDateTime").textContent = dtText;
+      document.getElementById("payUtrText").textContent = utr;
 
       const emptyEl = document.getElementById("emptyHistoryNote");
       if (emptyEl) emptyEl.remove();
@@ -1525,7 +1682,7 @@
           lastReceipt.upi +
           "\nAmount: " +
           lastReceipt.formattedAmt +
-          "\nDebited from: Punjab National Bank - 8761\nUTR: " +
+          "\nDebited from: Punjab National Bank - 8761\nUTR No.: " +
           lastReceipt.utr
       );
     }
